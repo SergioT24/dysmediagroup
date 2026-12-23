@@ -14,7 +14,9 @@ Datos relevados en publicaciones propias de 2019–2021 (ver `investigacion.md`)
 
 ## Identidad visual y contenido
 
-- [ ] Logo oficial (archivo PNG/SVG con fondo transparente) → `assets/img/`
+- [ ] Logo oficial en alta calidad (SVG o PNG con fondo transparente) → reemplazar `assets/img/logo-ds.png`
+  - Nota: el `logo-ds.png` actual se extrajo del banner público de LinkedIn (baja resolución, fondo celeste eliminado). Es provisorio; con el archivo original se cambia en un segundo sin tocar el código.
+- [ ] Favicon definitivo → reemplazar `assets/img/favicon.png` (opcional, se generó del mismo emblema)
 - [ ] Foto de Alejandro Tojo y de Graciela Rodríguez → `assets/img/`
 - [ ] Foto de portada o imagen institucional → `assets/img/`
 - [ ] Revisar el texto de "Medios" y "Nosotros"
