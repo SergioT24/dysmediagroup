@@ -359,3 +359,157 @@ section + section {
     flex-direction: column;
   }
 }
+/* ---------- Formulario de contacto ---------- */
+
+#formulario-consulta {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 620px;
+}
+
+#formulario-consulta label {
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: -0.35rem;
+}
+
+#formulario-consulta input,
+#formulario-consulta select,
+#formulario-consulta textarea {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  background: var(--white);
+  color: var(--ink);
+}
+
+#formulario-consulta input:focus,
+#formulario-consulta select:focus,
+#formulario-consulta textarea:focus {
+  border-color: var(--accent-dark);
+}
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Enlaces de contacto directo */
+.contacto-lista {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.contacto-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--navy);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+}
+
+.contacto-enlace:hover {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent);
+}
+
+.contacto-enlace small {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.contacto-directo h2 {
+  margin-top: 3rem;
+}
+
+/* ---------- Pestañas de Medios ---------- */
+
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0;
+  scrollbar-width: thin;
+}
+
+.tab {
+  flex: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.8rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--navy);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--navy);
+  border-bottom-color: var(--accent);
+}
+
+.tabpanel {
+  padding: 2rem 0 0.5rem;
+}
+
+.tabpanel[hidden] {
+  display: none;
+}
+
+.tabpanel h3 {
+  color: var(--navy);
+  font-size: 1.4rem;
+  margin: 0 0 0.6rem;
+}
+
+.tabpanel > p {
+  color: var(--ink-soft);
+  max-width: 65ch;
+  margin: 0 0 1.5rem;
+}
+
+.medios-lista {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.medios-lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.medios-lista li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+  transform: translateY(-2px);
+}
+
+.medios-lista strong {
+  color: var(--navy);
+}

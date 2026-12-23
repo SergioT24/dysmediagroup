@@ -6,11 +6,12 @@ Esta lista existe para **no publicar datos sin confirmar**. Completar con Alejan
 
 Datos relevados en publicaciones propias de 2019–2021 (ver `investigacion.md`). **No insertar en las páginas hasta confirmar que siguen vigentes:**
 
-- [ ] Celular Alejandro: 11 3301-1495
-- [ ] Celular Graciela: 11 5400-7302
-- [ ] Email: dysmediagroup1@gmail.com
+- [ ] Celular Alejandro: 11 3301-1495 (usado en `data-wa="5491133011495"`)
+- [ ] Celular Graciela: 11 5400-7302 (usado en `data-wa="5491154007302"`)
+- [x] Email Alejandro / destino del formulario: dysgroupok@gmail.com
+- [x] Email Graciela: gracieladys@gmail.com
+- [ ] Confirmar primera activación de FormSubmit.co en dysgroupok@gmail.com (llega un mail de confirmación al primer envío de prueba)
 - [ ] Teléfonos fijos (2019): 0800-266-2489 · 011 4932-9300 / 4931-9222
-- [ ] ¿Quieren mostrar un link de WhatsApp directo? ¿A qué número?
 
 ## Identidad visual y contenido
 

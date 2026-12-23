@@ -17,6 +17,8 @@ Versión inicial: estructura de carpetas y páginas base. Los datos de contacto,
 ├── assets/
 │   ├── css/styles.css         # Estilos compartidos
 │   ├── js/main.js             # Menú móvil y año del footer
+│   ├── js/formulario.js       # Links de contacto según dispositivo
+│   └── js/medios.js           # Pestañas por rubro
 │   └── img/                   # logo-ds.png, favicon.png (provisorios) y fotos a agregar
 ├── docs/
 │   ├── investigacion.md       # Datos relevados en internet

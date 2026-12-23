@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Medios | D&S Mediagroup</title>
-    <meta name="description" content="Medios publicitarios de D&S Mediagroup: TV, radio, vía pública, transporte, digital y formatos especiales." />
+    <meta
+      name="description"
+      content="Medios publicitarios de D&S Mediagroup: TV, radio, vía pública, transporte, digital y formatos especiales en todo el país."
+    />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
@@ -23,7 +26,15 @@
           />
           <span class="brand-text"><small>Agencia integral de medios</small></span>
         </a>
-        <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="menu-principal" aria-expanded="false">☰</button>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Abrir menú"
+          aria-controls="menu-principal"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
         <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
           <ul>
             <li><a href="index.html">Inicio</a></li>
@@ -40,66 +51,97 @@
         <div class="container">
           <p class="eyebrow">Nuestros medios</p>
           <h1>Dónde ponemos tu mensaje</h1>
-          <p>Formatos masivos y segmentados en Capital Federal, Gran Buenos Aires e Interior del país.</p>
+          <p>
+            Elegí un rubro para ver los formatos disponibles en Capital Federal,
+            Gran Buenos Aires e Interior del país.
+          </p>
         </div>
       </div>
 
       <section>
         <div class="container">
-          <div class="section-head">
-            <h2>Portafolio de soportes</h2>
-            <p>Listado basado en las propuestas comerciales de la agencia. Revisar con los titulares antes de publicar.</p>
+          <div class="tabs" role="tablist" aria-label="Rubros de medios">
+            <button class="tab" role="tab" id="tab-tv" aria-controls="panel-tv" aria-selected="true" tabindex="0">TV</button>
+            <button class="tab" role="tab" id="tab-radio" aria-controls="panel-radio" aria-selected="false" tabindex="-1">Radio</button>
+            <button class="tab" role="tab" id="tab-via" aria-controls="panel-via" aria-selected="false" tabindex="-1">Vía pública</button>
+            <button class="tab" role="tab" id="tab-transporte" aria-controls="panel-transporte" aria-selected="false" tabindex="-1">Transporte</button>
+            <button class="tab" role="tab" id="tab-digital" aria-controls="panel-digital" aria-selected="false" tabindex="-1">Digital</button>
+            <button class="tab" role="tab" id="tab-especiales" aria-controls="panel-especiales" aria-selected="false" tabindex="-1">Formatos especiales</button>
           </div>
-          <div class="grid">
-            <article class="card">
-              <h3>Televisión</h3>
-              <ul>
-                <li>TV abierta (Canal 13 / Artear)</li>
-                <li>TV cable</li>
-                <li>TV interior</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Radio</h3>
-              <ul>
-                <li>AM y FM</li>
-                <li>Capital e Interior</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Vía pública</h3>
-              <ul>
-                <li>Back y front CPM, sextuples, medianeras</li>
-                <li>Columnas, autopistas, gigantografías, espectaculares</li>
-                <li>Pantallas LED y avisos ruteros / urbanos</li>
-                <li>OHH Mobile con geolocalización</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Transporte</h3>
-              <ul>
-                <li>Colectivos en todo el país</li>
-                <li>Taxis porteños</li>
-                <li>Subtes</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Medios digitales</h3>
-              <ul>
-                <li>Portales de gran cantidad de visitas</li>
-                <li>Acciones digitales: geolocalización, influencers, mensajería</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Formatos especiales</h3>
-              <ul>
-                <li>Sponsoreo deportivo (fútbol masculino y femenino, estadios, indumentaria)</li>
-                <li>Autocines</li>
-                <li>Facturas de servicios</li>
-                <li>Aeropuertos y revistas de a bordo</li>
-                <li>Hipermercados, shoppings y universidades</li>
-              </ul>
-            </article>
+
+          <div class="tabpanel" role="tabpanel" id="panel-tv" aria-labelledby="tab-tv">
+            <h3>Televisión</h3>
+            <p>Apertura masiva en televisión abierta, cable y señales del Interior.</p>
+            <ul class="medios-lista">
+              <li><strong>TV abierta</strong> — Canal 13 / Artear y toda la programación</li>
+              <li><strong>TV cable</strong> — señales y paquetes según el objetivo</li>
+              <li><strong>TV interior</strong> — cobertura en provincias</li>
+            </ul>
+            <a class="btn btn-primary" href="contacto.html?medio=TV">Solicitar propuesta de TV</a>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-radio" aria-labelledby="tab-radio" hidden>
+            <h3>Radio</h3>
+            <p>Pauta en AM y FM con alcance en Capital Federal e Interior.</p>
+            <ul class="medios-lista">
+              <li><strong>Radios AM</strong> — Capital e Interior</li>
+              <li><strong>Radios FM</strong> — Capital e Interior</li>
+              <li><strong>Spots y menciones</strong> — en noticieros y programas</li>
+            </ul>
+            <a class="btn btn-primary" href="contacto.html?medio=Radio">Solicitar propuesta de Radio</a>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-via" aria-labelledby="tab-via" hidden>
+            <h3>Vía pública</h3>
+            <p>Formatos exteriores de alto impacto en rutas, avenidas y espacios urbanos.</p>
+            <ul class="medios-lista">
+              <li><strong>Back y front CPM</strong> — colectivos y superficies móviles</li>
+              <li><strong>Sextuples, medianeras y columnas</strong></li>
+              <li><strong>Autopistas, gigantografías y espectaculares</strong></li>
+              <li><strong>Pantallas LED</strong> — en todo el país</li>
+              <li><strong>Avisos ruteros y urbanos</strong></li>
+              <li><strong>OHH Mobile</strong> — activación con geolocalización</li>
+            </ul>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20p%C3%BAblica">Solicitar propuesta de Vía pública</a>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-transporte" aria-labelledby="tab-transporte" hidden>
+            <h3>Transporte</h3>
+            <p>Presencia en el recorrido cotidiano de millones de personas.</p>
+            <ul class="medios-lista">
+              <li><strong>Colectivos</strong> — en todo el país</li>
+              <li><strong>Taxis porteños</strong></li>
+              <li><strong>Subtes</strong></li>
+            </ul>
+            <a class="btn btn-primary" href="contacto.html?medio=Transporte">Solicitar propuesta de Transporte</a>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-digital" aria-labelledby="tab-digital" hidden>
+            <h3>Medios digitales</h3>
+            <p>Visibilidad online y acciones dirigidas a audiencias específicas.</p>
+            <ul class="medios-lista">
+              <li><strong>Portales</strong> — sitios con gran cantidad de visitas</li>
+              <li><strong>Geolocalización</strong> — mensajes por zona</li>
+              <li><strong>Influencers</strong></li>
+              <li><strong>Mensajería</strong></li>
+            </ul>
+            <a class="btn btn-primary" href="contacto.html?medio=Digital">Solicitar propuesta de Digital</a>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-especiales" aria-labelledby="tab-especiales" hidden>
+            <h3>Formatos especiales</h3>
+            <p>Oportunidades puntuales para llegar a públicos cautivos o segmentados.</p>
+            <ul class="medios-lista">
+              <li><strong>Sponsoreo deportivo</strong> — fútbol masculino y femenino, estadios, indumentaria y otros deportes</li>
+              <li><strong>Autocines</strong> — San Isidro, La Plata, Palermo, Vicente López, Tortugas y Malvinas</li>
+              <li><strong>Facturas de servicios</strong> — Edesur, Edenor, Metrogas, Aysa, Movistar, Rapipago y más</li>
+              <li><strong>Aeropuertos</strong> — interior y exterior, estático y dinámico</li>
+              <li><strong>Revistas de a bordo</strong> — Alta y Alta Plus (Aerolíneas Argentinas)</li>
+              <li><strong>Hipermercados</strong> — Coto, Carrefour, Walmart, Chango Más</li>
+              <li><strong>Shoppings</strong> — todo el país</li>
+              <li><strong>Universidades</strong> — Buenos Aires y Córdoba</li>
+            </ul>
+            <a class="btn btn-primary" href="contacto.html?medio=Formatos%20especiales">Solicitar propuesta</a>
           </div>
         </div>
       </section>
@@ -108,7 +150,7 @@
         <div class="container">
           <div class="section-head">
             <h2>¿Buscás un medio puntual?</h2>
-            <p>Consultanos por el formato, la zona y las fechas; te acercamos la propuesta y el presupuesto.</p>
+            <p>Contanos el formato, la zona y las fechas; te acercamos la propuesta y el presupuesto.</p>
           </div>
           <a class="btn btn-primary" href="contacto.html">Pedir propuesta</a>
         </div>
@@ -123,5 +165,6 @@
     </footer>
 
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/medios.js"></script>
   </body>
 </html>
