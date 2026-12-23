@@ -19,7 +19,10 @@ Versión inicial: estructura de carpetas y páginas base. Los datos de contacto,
 │   ├── js/main.js             # Menú móvil y año del footer
 │   ├── js/formulario.js       # Links de contacto según dispositivo
 │   └── js/medios.js           # Pestañas por rubro
-│   └── img/                   # logo-ds.png, favicon.png (provisorios) y fotos a agregar
+│   └── img/
+│       ├── logo-ds.png        # logo HD (extraído del material de Canva)
+│       ├── favicon.png
+│       └── medios/            # 24 fotos WebP de los 10 rubros
 ├── docs/
 │   ├── investigacion.md       # Datos relevados en internet
 │   └── pendientes.md          # Checklist antes de publicar

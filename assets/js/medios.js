@@ -28,4 +28,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Visor ampliado de fotos
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCaption = document.getElementById('lightbox-caption');
+  const cerrar = document.getElementById('lightbox-cerrar');
+
+  document.addEventListener('click', (e) => {
+    const boton = e.target.closest('.foto');
+    if (!boton || !lightbox) return;
+    lbImg.src = boton.dataset.src;
+    lbImg.alt = boton.querySelector('img')?.alt || '';
+    lbCaption.textContent = boton.dataset.caption || '';
+    lightbox.showModal();
+  });
+
+  cerrar?.addEventListener('click', () => lightbox.close());
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
 });
