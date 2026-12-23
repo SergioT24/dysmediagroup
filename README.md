@@ -36,6 +36,7 @@ El workflow de GitHub Pages publica automáticamente la rama `main` cuando se ha
 1. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Hacer push a `main`.
 3. La URL queda en `https://sergiot24.github.io/dysmediagroup/` (o el dominio propio que se configure más adelante).
+4. GitHub Pages ya está activado con *Source: GitHub Actions*, así que cada push a `main` republica el sitio automáticamente.
 
 ## PENDIENTE
 
