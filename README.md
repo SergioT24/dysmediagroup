@@ -22,7 +22,7 @@ Versión inicial: estructura de carpetas y páginas base. Los datos de contacto,
 │   └── img/
 │       ├── logo-ds.png        # logo HD (extraído del material de Canva)
 │       ├── favicon.png
-│       └── medios/            # 24 fotos WebP de los 10 rubros
+│       └── medios/            # 25 fotos WebP de los 10 rubros (ver docs/creditos.md)
 ├── docs/
 │   ├── investigacion.md       # Datos relevados en internet
 │   └── pendientes.md          # Checklist antes de publicar
