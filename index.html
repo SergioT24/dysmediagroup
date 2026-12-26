@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>D&S Mediagroup | Agencia integral de medios</title>
+    <title>D&amp;S Mediagroup | Agencia integral de medios</title>
     <meta
       name="description"
-      content="D&S Mediagroup: central de medios publicitarios en todo el país. TV, radio, vía pública, transporte, digital y más."
+      content="D&amp;S Mediagroup: central de medios publicitarios en todo el país. TV, vía pública, colectivos, cines y aeropuertos."
     />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="stylesheet" href="assets/css/styles.css" />
@@ -42,57 +42,275 @@
             <li><a href="nosotros.html">Nosotros</a></li>
             <li><a href="contacto.html">Contacto</a></li>
           </ul>
+          <a class="nav-cta" href="contacto.html">Solicitar propuesta</a>
         </nav>
       </div>
     </header>
 
     <main id="contenido">
-      <div class="hero">
-        <div class="container">
-          <p class="eyebrow">Central de medios publicitarios</p>
-          <h1>Tu marca en los medios de todo el país</h1>
-          <p>
-            Planificamos y gestionamos pauta publicitaria en televisión, radio, vía pública,
-            transporte, medios digitales y formatos especiales, con alcance nacional.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="contacto.html">Solicitar propuesta</a>
-            <a class="btn btn-outline-light" href="medios.html">Ver medios</a>
+      <!-- ===================== HERO ===================== -->
+      <div class="hero-home">
+        <div class="container hero-home-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Central de medios publicitarios</p>
+            <h1>Tu marca en los medios de todo el país</h1>
+            <p class="hero-lead">
+              Planificamos y gestionamos pauta publicitaria en televisión, vía
+              pública, colectivos, cines y aeropuertos, con alcance nacional.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="contacto.html">Solicitar propuesta</a>
+              <a class="btn btn-outline" href="medios.html">Ver medios</a>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img
+              src="assets/img/home/hero-medios.svg"
+              alt=""
+              width="640"
+              height="500"
+            />
           </div>
         </div>
       </div>
 
-      <section>
+      <!-- ===================== ESTADÍSTICAS ===================== -->
+      <section class="stats-band" aria-label="Nuestra trayectoria en números">
+        <div class="container stats-grid">
+          <div class="stat">
+            <strong>+30</strong>
+            <span>Años de trayectoria</span>
+          </div>
+          <div class="stat">
+            <strong>24</strong>
+            <span>Provincias con cobertura</span>
+          </div>
+          <div class="stat">
+            <strong>+500</strong>
+            <span>Campañas realizadas</span>
+          </div>
+          <div class="stat">
+            <strong>1</strong>
+            <span>Único interlocutor</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NUESTROS MEDIOS ===================== -->
+      <section class="home-medios">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head section-head-center">
+            <h2>Nuestros Medios</h2>
+            <p>Elegí el formato que mejor se adapta a tu campaña.</p>
+          </div>
+
+          <div class="medios-grid">
+            <a class="medio-card" href="medios.html#tv">
+              <div class="medio-card-img">
+                <img
+                  src="assets/img/home/medio-tv.webp"
+                  alt="Logos de Canal 13 y TN"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div class="medio-card-body">
+                <h3>TV</h3>
+                <p>Canales de aire y cable</p>
+              </div>
+            </a>
+
+            <a class="medio-card" href="medios.html#via-publica">
+              <div class="medio-card-img">
+                <img
+                  src="assets/img/medios/san-isidro-2.webp"
+                  alt="Pantalla LED de vía pública en una avenida"
+                  loading="lazy"
+                />
+              </div>
+              <div class="medio-card-body">
+                <h3>Vía Pública</h3>
+                <p>Cartelería y pantallas LED</p>
+              </div>
+            </a>
+
+            <a class="medio-card" href="medios.html#colectivos">
+              <div class="medio-card-img">
+                <img
+                  src="assets/img/medios/colectivos-5.webp"
+                  alt="Colectivo con publicidad en su luneta trasera"
+                  loading="lazy"
+                />
+              </div>
+              <div class="medio-card-body">
+                <h3>Colectivos</h3>
+                <p>Lunetas y cenefas</p>
+              </div>
+            </a>
+
+            <a class="medio-card" href="medios.html#cines">
+              <div class="medio-card-img">
+                <img
+                  src="assets/img/medios/cines-sala.webp"
+                  alt="Sala de cine con público antes de la proyección"
+                  loading="lazy"
+                />
+              </div>
+              <div class="medio-card-body">
+                <h3>Cines</h3>
+                <p>Salas de cine</p>
+              </div>
+            </a>
+
+            <a class="medio-card" href="medios.html#aeropuertos">
+              <div class="medio-card-img">
+                <img
+                  src="assets/img/medios/aeropuertos-terminal.webp"
+                  alt="Avión en la terminal de un aeropuerto"
+                  loading="lazy"
+                />
+              </div>
+              <div class="medio-card-body">
+                <h3>Aeropuertos</h3>
+                <p>Todo el país</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== MARCAS ===================== -->
+      <section class="marcas" aria-labelledby="titulo-marcas">
+        <div class="container">
+          <h2 class="marcas-title" id="titulo-marcas">Marcas que confían en nosotros</h2>
+          <ul class="marcas-grid" aria-label="Marcas que trabajaron con D&amp;S Mediagroup">
+            <li><span class="marca marca-taverniti">Taverniti</span></li>
+            <li><span class="marca marca-anca">Anca &amp; Co</span></li>
+            <li><span class="marca marca-materia">Materia</span></li>
+            <li><span class="marca marca-fram">FRAM</span></li>
+            <li><span class="marca marca-sancor">Sancor <small>Seguros</small></span></li>
+            <li><span class="marca marca-segunda">La Nueva Segunda</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== BENEFICIOS ===================== -->
+      <section class="beneficios">
+        <div class="container">
+          <div class="section-head section-head-center">
             <h2>Una sola puerta para todos tus medios</h2>
             <p>
-              Trabajamos con clientes que buscan llegar a su público en Capital, el Interior y el
-              AMBA, coordinando la inversión en un único interlocutor.
+              Trabajamos con clientes que buscan llegar a su público en Capital, el
+              Interior y el AMBA, coordinando la inversión en un único interlocutor.
             </p>
           </div>
-          <div class="grid">
-            <article class="card">
-              <h3>Alcance nacional</h3>
-              <p>Medios masivos y formatos locales en todo el territorio argentino.</p>
+
+          <div class="beneficios-grid">
+            <article class="beneficio-card">
+              <span class="beneficio-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </span>
+              <div>
+                <h3>Alcance Nacional</h3>
+                <p>Medios masivos y formatos locales en todo el territorio argentino.</p>
+              </div>
             </article>
-            <article class="card">
-              <h3>Propuestas a medida</h3>
-              <p>Seleccionamos los soportes según el objetivo, el presupuesto y el público de cada marca.</p>
+
+            <article class="beneficio-card">
+              <span class="beneficio-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </span>
+              <div>
+                <h3>Propuestas a Medida</h3>
+                <p>Seleccionamos los soportes según el objetivo, el presupuesto y el público de cada marca.</p>
+              </div>
             </article>
-            <article class="card">
-              <h3>Gestión integral</h3>
-              <p>Coordinación de la pauta, las inserciones y el seguimiento de la campaña.</p>
+
+            <article class="beneficio-card">
+              <span class="beneficio-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+                  <rect x="2" y="14" width="5" height="7" rx="2" />
+                  <rect x="17" y="14" width="5" height="7" rx="2" />
+                </svg>
+              </span>
+              <div>
+                <h3>Gestión Integral</h3>
+                <p>Coordinación de la pauta, las inserciones y el seguimiento de la campaña.</p>
+              </div>
             </article>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Botón flotante de WhatsApp -->
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/5491133011495?text=Hola%2C%20quiero%20solicitar%20una%20propuesta%20publicitaria."
+      target="_blank"
+      rel="noopener"
+      aria-label="Hablemos por WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+      </svg>
+      <span>¿Hablemos por WhatsApp?</span>
+    </a>
+
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© <span data-year>2026</span> D&amp;S Mediagroup</p>
-        <p><a href="contacto.html" style="color: var(--accent)">Contacto</a></p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-logo-box" href="index.html" aria-label="D&amp;S Mediagroup - Inicio">
+              <img src="assets/img/logo-ds.png" alt="D&amp;S Mediagroup" width="205" height="168" />
+            </a>
+            <p>
+              Central de medios publicitarios. Planificamos y gestionamos pauta
+              publicitaria en TV, vía pública, colectivos, cines y aeropuertos en
+              todo el país.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Contacto</h3>
+            <ul>
+              <li><a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp 11 3301-1495</a></li>
+              <li><a href="mailto:dysgroupok@gmail.com">dysgroupok@gmail.com</a></li>
+              <li>Carlos Calvo 3655<br />CABA, Argentina</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Secciones</h3>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="medios.html">Medios</a></li>
+              <li><a href="nosotros.html">Nosotros</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Redes</h3>
+            <ul>
+              <li><a href="https://www.instagram.com/dysmediagroupmkt/" target="_blank" rel="noopener">Instagram @dysmediagroupmkt</a></li>
+              <li><a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> D&amp;S Mediagroup. Todos los derechos reservados.</p>
+          <p>Agencia integral de medios</p>
+        </div>
       </div>
     </footer>
 

@@ -6,7 +6,7 @@
     <title>Medios | D&S Mediagroup</title>
     <meta
       name="description"
-      content="Formatos publicitarios de D&S Mediagroup: Metrobús Juan B. Justo, cines, colectivos, aeropuertos, mobil urbano, totem, grandes formatos, refugios y San Isidro."
+      content="Medios publicitarios de D&S Mediagroup: TV, vía pública en CABA, La Plata, Pilar, Rosario, Córdoba y Mendoza, colectivos, cines y aeropuertos."
     />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="stylesheet" href="assets/css/styles.css" />
@@ -42,6 +42,7 @@
             <li><a href="nosotros.html">Nosotros</a></li>
             <li><a href="contacto.html">Contacto</a></li>
           </ul>
+          <a class="nav-cta" href="contacto.html">Solicitar propuesta</a>
         </nav>
       </div>
     </header>
@@ -52,53 +53,287 @@
           <p class="eyebrow">Nuestros medios</p>
           <h1>Elegí el formato para tu campaña</h1>
           <p>
-            Seleccioná un rubro para ver las ubicaciones y soportes disponibles.
-            Tocá cualquier foto para ampliarla.
+            Seleccioná un rubro para ver las opciones disponibles. Tocá una foto
+            para ampliarla.
           </p>
         </div>
       </div>
 
       <section>
         <div class="container">
+          <!-- Pestañas principales: TV, Vía Pública, Colectivos, Cines y Aeropuertos -->
           <div class="tabs" role="tablist" aria-label="Rubros de medios">
-            <button class="tab" role="tab" id="tab-metrobus" aria-controls="panel-metrobus" aria-selected="true" tabindex="0">Metrobús Juan B. Justo</button>
-            <button class="tab" role="tab" id="tab-cines" aria-controls="panel-cines" aria-selected="false" tabindex="-1">Cines</button>
-            <button class="tab" role="tab" id="tab-colectivos" aria-controls="panel-colectivos" aria-selected="false" tabindex="-1">Colectivos</button>
-            <button class="tab" role="tab" id="tab-aeropuertos" aria-controls="panel-aeropuertos" aria-selected="false" tabindex="-1">Aeropuertos</button>
-            <button class="tab" role="tab" id="tab-mobil" aria-controls="panel-mobil" aria-selected="false" tabindex="-1">Mobil Urbano</button>
-            <button class="tab" role="tab" id="tab-totem" aria-controls="panel-totem" aria-selected="false" tabindex="-1">Totem</button>
-            <button class="tab" role="tab" id="tab-especiales" aria-controls="panel-especiales" aria-selected="false" tabindex="-1">Formatos Especiales</button>
-            <button class="tab" role="tab" id="tab-grandes" aria-controls="panel-grandes" aria-selected="false" tabindex="-1">Grandes Formatos</button>
-            <button class="tab" role="tab" id="tab-refugios" aria-controls="panel-refugios" aria-selected="false" tabindex="-1">Refugios</button>
-            <button class="tab" role="tab" id="tab-sanisidro" aria-controls="panel-sanisidro" aria-selected="false" tabindex="-1">San Isidro</button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="tab-tv"
+              aria-controls="panel-tv"
+              aria-selected="true"
+              tabindex="0"
+            >
+              TV
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="tab-via-publica"
+              aria-controls="panel-via-publica"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Vía Pública
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="tab-colectivos"
+              aria-controls="panel-colectivos"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Colectivos
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="tab-cines"
+              aria-controls="panel-cines"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Cines
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="tab-aeropuertos"
+              aria-controls="panel-aeropuertos"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Aeropuertos
+            </button>
           </div>
 
-          <div class="tabpanel" role="tabpanel" id="panel-metrobus" aria-labelledby="tab-metrobus">
-            <h3>Metrobús Juan B. Justo</h3>
-            <p>Presencia en estaciones y recorrido del corredor Juan B. Justo.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/metrobus-1.webp" data-caption="Metrobús Juan B. Justo">
-                <img src="assets/img/medios/metrobus-1.webp" alt="Estación del Metrobús Juan B. Justo" loading="lazy" />
+          <!-- ===================== TV ===================== -->
+          <div class="tabpanel" role="tabpanel" id="panel-tv" aria-labelledby="tab-tv">
+            <h3>TV</h3>
+            <p>Publicidad en televisión: canales de aire y cable.</p>
+
+            <!-- Logos de los canales con los que trabajamos -->
+            <div class="logos-medios">
+              <figure class="logo-medio">
+                <img
+                  src="assets/img/medios/logo-canal-13.png"
+                  alt="Canal 13"
+                  width="479"
+                  height="480"
+                  loading="lazy"
+                />
+                <figcaption>Canal 13</figcaption>
+              </figure>
+              <figure class="logo-medio">
+                <img
+                  src="assets/img/medios/logo-tn.png"
+                  alt="TN"
+                  width="445"
+                  height="222"
+                  loading="lazy"
+                />
+                <figcaption>TN</figcaption>
+              </figure>
+            </div>
+
+            <a class="btn btn-primary" href="contacto.html?medio=TV">Solicitar propuesta</a>
+          </div>
+
+          <!-- ===================== VÍA PÚBLICA ===================== -->
+          <div
+            class="tabpanel"
+            role="tabpanel"
+            id="panel-via-publica"
+            aria-labelledby="tab-via-publica"
+            hidden
+          >
+            <h3>Vía Pública</h3>
+            <p>Elegí una ciudad para ver las ubicaciones y soportes disponibles.</p>
+
+            <!-- Segunda fila de pestañas: ciudades de Vía Pública -->
+            <div class="subtabs" role="tablist" aria-label="Ciudades de Vía Pública">
+              <button
+                type="button"
+                class="subtab"
+                role="tab"
+                id="tab-caba"
+                aria-controls="panel-caba"
+                aria-selected="true"
+                tabindex="0"
+              >
+                CABA
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/metrobus-2.webp" data-caption="Metrobús Juan B. Justo">
-                <img src="assets/img/medios/metrobus-2.webp" alt="Vista del corredor del Metrobús Juan B. Justo" loading="lazy" />
+              <button
+                type="button"
+                class="subtab"
+                role="tab"
+                id="tab-la-plata"
+                aria-controls="panel-la-plata"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                La Plata
+              </button>
+              <button
+                type="button"
+                class="subtab"
+                role="tab"
+                id="tab-pilar"
+                aria-controls="panel-pilar"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Pilar
+              </button>
+              <button
+                type="button"
+                class="subtab"
+                role="tab"
+                id="tab-rosario"
+                aria-controls="panel-rosario"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Rosario
+              </button>
+              <button
+                type="button"
+                class="subtab"
+                role="tab"
+                id="tab-cordoba"
+                aria-controls="panel-cordoba"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Córdoba
+              </button>
+              <button
+                type="button"
+                class="subtab"
+                role="tab"
+                id="tab-mendoza"
+                aria-controls="panel-mendoza"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Mendoza
               </button>
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=Metrob%C3%BAs%20Juan%20B.%20Justo">Solicitar propuesta</a>
-          </div>
 
-          <div class="tabpanel" role="tabpanel" id="panel-cines" aria-labelledby="tab-cines" hidden>
-            <h3>Cines</h3>
-            <p>Publicidad en salas de cine, antes de la proyección.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/cines-sala.webp" data-caption="Cines">
-                <img src="assets/img/medios/cines-sala.webp" alt="Sala de cine con pantalla y público" loading="lazy" />
-              </button>
+            <!-- Para sumar fotos a una ciudad: agregar dentro de su .galeria un botón .foto como los de Colectivos. La descripción va en data-caption y en alt. -->
+
+            <!-- CABA -->
+            <div class="subtabpanel" role="tabpanel" id="panel-caba" aria-labelledby="tab-caba">
+              <h4>CABA</h4>
+              <p>Ubicaciones y soportes de vía pública en la Ciudad Autónoma de Buenos Aires.</p>
+              <div class="galeria"></div>
+              <p class="proximamente">
+                Estamos sumando fotos y descripciones de Vía Pública en CABA.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20CABA"
+                >Solicitar propuesta</a
+              >
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=Cines">Solicitar propuesta</a>
+
+            <!-- La Plata -->
+            <div class="subtabpanel" role="tabpanel" id="panel-la-plata" aria-labelledby="tab-la-plata" hidden>
+              <h4>La Plata</h4>
+              <p>Ubicaciones y soportes de vía pública en La Plata.</p>
+              <div class="galeria"></div>
+              <p class="proximamente">
+                Estamos sumando fotos y descripciones de Vía Pública en La Plata.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20La%20Plata"
+                >Solicitar propuesta</a
+              >
+            </div>
+
+            <!-- Pilar -->
+            <div class="subtabpanel" role="tabpanel" id="panel-pilar" aria-labelledby="tab-pilar" hidden>
+              <h4>Pilar</h4>
+              <p>Ubicaciones y soportes de vía pública en Pilar.</p>
+              <div class="galeria"></div>
+              <p class="proximamente">
+                Estamos sumando fotos y descripciones de Vía Pública en Pilar.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Pilar"
+                >Solicitar propuesta</a
+              >
+            </div>
+
+            <!-- Rosario -->
+            <div class="subtabpanel" role="tabpanel" id="panel-rosario" aria-labelledby="tab-rosario" hidden>
+              <h4>Rosario</h4>
+              <p>Ubicaciones y soportes de vía pública en Rosario.</p>
+              <div class="galeria"></div>
+              <p class="proximamente">
+                Estamos sumando fotos y descripciones de Vía Pública en Rosario.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Rosario"
+                >Solicitar propuesta</a
+              >
+            </div>
+
+            <!-- Córdoba -->
+            <div class="subtabpanel" role="tabpanel" id="panel-cordoba" aria-labelledby="tab-cordoba" hidden>
+              <h4>Córdoba</h4>
+              <p>Ubicaciones y soportes de vía pública en Córdoba.</p>
+              <div class="galeria"></div>
+              <p class="proximamente">
+                Estamos sumando fotos y descripciones de Vía Pública en Córdoba.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20C%C3%B3rdoba"
+                >Solicitar propuesta</a
+              >
+            </div>
+
+            <!-- Mendoza -->
+            <div class="subtabpanel" role="tabpanel" id="panel-mendoza" aria-labelledby="tab-mendoza" hidden>
+              <h4>Mendoza</h4>
+              <p>Ubicaciones y soportes de vía pública en Mendoza.</p>
+              <div class="galeria"></div>
+              <p class="proximamente">
+                Estamos sumando fotos y descripciones de Vía Pública en Mendoza.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Mendoza"
+                >Solicitar propuesta</a
+              >
+            </div>
           </div>
 
-          <div class="tabpanel" role="tabpanel" id="panel-colectivos" aria-labelledby="tab-colectivos" hidden>
+          <!-- ===================== COLECTIVOS ===================== -->
+          <div
+            class="tabpanel"
+            role="tabpanel"
+            id="panel-colectivos"
+            aria-labelledby="tab-colectivos"
+            hidden
+          >
             <h3>Colectivos</h3>
             <p>Lunetas clásicas · Lunetas digitales · Cenefas (interiores).</p>
             <div class="galeria">
@@ -121,7 +356,32 @@
             <a class="btn btn-primary" href="contacto.html?medio=Colectivos">Solicitar propuesta</a>
           </div>
 
-          <div class="tabpanel" role="tabpanel" id="panel-aeropuertos" aria-labelledby="tab-aeropuertos" hidden>
+          <!-- ===================== CINES ===================== -->
+          <div
+            class="tabpanel"
+            role="tabpanel"
+            id="panel-cines"
+            aria-labelledby="tab-cines"
+            hidden
+          >
+            <h3>Cines</h3>
+            <p>Publicidad en salas de cine, antes de la proyección.</p>
+            <div class="galeria">
+              <button type="button" class="foto" data-src="assets/img/medios/cines-sala.webp" data-caption="Cines">
+                <img src="assets/img/medios/cines-sala.webp" alt="Sala de cine con pantalla y público" loading="lazy" />
+              </button>
+            </div>
+            <a class="btn btn-primary" href="contacto.html?medio=Cines">Solicitar propuesta</a>
+          </div>
+
+          <!-- ===================== AEROPUERTOS ===================== -->
+          <div
+            class="tabpanel"
+            role="tabpanel"
+            id="panel-aeropuertos"
+            aria-labelledby="tab-aeropuertos"
+            hidden
+          >
             <h3>Aeropuertos</h3>
             <p>Aeropuertos en todo el país.</p>
             <div class="galeria">
@@ -133,99 +393,6 @@
               </button>
             </div>
             <a class="btn btn-primary" href="contacto.html?medio=Aeropuertos">Solicitar propuesta</a>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="panel-mobil" aria-labelledby="tab-mobil" hidden>
-            <h3>Mobil Urbano</h3>
-            <p>Carapantalla Municipal · Refugios · Chupetes.<br />CABA / Puerto Madero / Pilar / La Plata / Rosario / Cba.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/mobil-urbano-1.webp" data-caption="Mobil Urbano — pantalla digital">
-                <img src="assets/img/medios/mobil-urbano-1.webp" alt="Pantalla digital de mobil urbano junto a un parque" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/mobil-urbano-2.webp" data-caption="Mobil Urbano — refugio / chupete">
-                <img src="assets/img/medios/mobil-urbano-2.webp" alt="Módulo publicitario vertical en vereda" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/mobil-urbano-3.webp" data-caption="Mobil Urbano — refugio">
-                <img src="assets/img/medios/mobil-urbano-3.webp" alt="Refugio de colectivo con publicidad" loading="lazy" />
-              </button>
-            </div>
-            <a class="btn btn-primary" href="contacto.html?medio=Mobil%20Urbano">Solicitar propuesta</a>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="panel-totem" aria-labelledby="tab-totem" hidden>
-            <h3>Totem</h3>
-            <p>Excelente ubicación, CABA.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/totem-1.webp" data-caption="Totem — excelente ubicación, CABA">
-                <img src="assets/img/medios/totem-1.webp" alt="Totem publicitario en avenida de CABA" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/totem-2.webp" data-caption="Totem — excelente ubicación, CABA">
-                <img src="assets/img/medios/totem-2.webp" alt="Totem publicitario de gran formato en CABA" loading="lazy" />
-              </button>
-            </div>
-            <a class="btn btn-primary" href="contacto.html?medio=Totem">Solicitar propuesta</a>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="panel-especiales" aria-labelledby="tab-especiales" hidden>
-            <h3>Formatos Especiales</h3>
-            <p>Soportes y ubicaciones puntuales de alto impacto.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/formatos-especiales-1.webp" data-caption="Formatos Especiales">
-                <img src="assets/img/medios/formatos-especiales-1.webp" alt="Formato especial frente a Trilenium" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/formatos-especiales-2.webp" data-caption="Formatos Especiales">
-                <img src="assets/img/medios/formatos-especiales-2.webp" alt="Pantalla urbana sobre avenida" loading="lazy" />
-              </button>
-            </div>
-            <a class="btn btn-primary" href="contacto.html?medio=Formatos%20Especiales">Solicitar propuesta</a>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="panel-grandes" aria-labelledby="tab-grandes" hidden>
-            <h3>Grandes Formatos</h3>
-            <p>Espectacular 7x7 · Gigantografía · Pantalla LED 9 de Julio.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/grandes-formatos-1.webp" data-caption="Pantalla LED 9 de Julio">
-                <img src="assets/img/medios/grandes-formatos-1.webp" alt="Pantalla LED gigante en avenida 9 de Julio" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/grandes-formatos-2.webp" data-caption="Gigantografía">
-                <img src="assets/img/medios/grandes-formatos-2.webp" alt="Gigantografía en fachada de edificio" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/grandes-formatos-3.webp" data-caption="Espectacular 7x7">
-                <img src="assets/img/medios/grandes-formatos-3.webp" alt="Espectacular 7x7 con aviso de automóvil" loading="lazy" />
-              </button>
-            </div>
-            <a class="btn btn-primary" href="contacto.html?medio=Grandes%20Formatos">Solicitar propuesta</a>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="panel-refugios" aria-labelledby="tab-refugios" hidden>
-            <h3>Refugios Panamericana y Gral. Paz</h3>
-            <p>Ubicaciones sobre Av. Gral. Paz y Acceso Norte.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/refugios-1.webp" data-caption="Refugios — Av. Gral. Paz">
-                <img src="assets/img/medios/refugios-1.webp" alt="Refugio publicitario sobre Av. Gral. Paz" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/refugios-2.webp" data-caption="Refugios — Acceso Norte">
-                <img src="assets/img/medios/refugios-2.webp" alt="Refugio publicitario sobre Acceso Norte" loading="lazy" />
-              </button>
-            </div>
-            <a class="btn btn-primary" href="contacto.html?medio=Refugios%20Panamericana%20y%20Gral.%20Paz">Solicitar propuesta</a>
-          </div>
-
-          <div class="tabpanel" role="tabpanel" id="panel-sanisidro" aria-labelledby="tab-sanisidro" hidden>
-            <h3>San Isidro</h3>
-            <p>Pantalla · Totem LED · Totem LED 2 caras.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/san-isidro-1.webp" data-caption="San Isidro — Pantalla">
-                <img src="assets/img/medios/san-isidro-1.webp" alt="Pantalla publicitaria en San Isidro" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/san-isidro-2.webp" data-caption="San Isidro — Totem LED">
-                <img src="assets/img/medios/san-isidro-2.webp" alt="Totem LED en San Isidro" loading="lazy" />
-              </button>
-              <button type="button" class="foto" data-src="assets/img/medios/san-isidro-3.webp" data-caption="San Isidro — Totem LED 2 caras">
-                <img src="assets/img/medios/san-isidro-3.webp" alt="Totem LED de dos caras en San Isidro" loading="lazy" />
-              </button>
-            </div>
-            <a class="btn btn-primary" href="contacto.html?medio=San%20Isidro">Solicitar propuesta</a>
           </div>
         </div>
       </section>
@@ -248,9 +415,51 @@
     </dialog>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© <span data-year>2026</span> D&amp;S Mediagroup</p>
-        <p><a href="contacto.html" style="color: var(--accent)">Contacto</a></p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-logo-box" href="index.html" aria-label="D&amp;S Mediagroup - Inicio">
+              <img src="assets/img/logo-ds.png" alt="D&amp;S Mediagroup" width="205" height="168" />
+            </a>
+            <p>
+              Central de medios publicitarios. Planificamos y gestionamos pauta
+              publicitaria en TV, vía pública, colectivos, cines y aeropuertos en
+              todo el país.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Contacto</h3>
+            <ul>
+              <li><a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp 11 3301-1495</a></li>
+              <li><a href="mailto:dysgroupok@gmail.com">dysgroupok@gmail.com</a></li>
+              <li>Carlos Calvo 3655<br />CABA, Argentina</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Secciones</h3>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="medios.html">Medios</a></li>
+              <li><a href="nosotros.html">Nosotros</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Redes</h3>
+            <ul>
+              <li><a href="https://www.instagram.com/dysmediagroupmkt/" target="_blank" rel="noopener">Instagram @dysmediagroupmkt</a></li>
+              <li><a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© <span data-year>2026</span> D&amp;S Mediagroup. Todos los derechos reservados.</p>
+          <p>Agencia integral de medios</p>
+        </div>
       </div>
     </footer>
 
