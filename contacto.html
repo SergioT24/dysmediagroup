@@ -1,226 +1,233 @@
 <!doctype html>
 <html lang="es-AR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Contacto | D&S Mediagroup</title>
-    <meta
-      name="description"
-      content="Contacto de D&S Mediagroup para solicitar propuestas publicitarias."
-    />
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#contenido">Ir al contenido</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html">
-          <img
-            class="brand-logo"
-            src="assets/img/logo-ds.png"
-            alt="D&amp;S Media Group"
-            width="205"
-            height="168"
-          />
-          <span class="brand-text"
-            ><small>Agencia integral de medios</small></span
-          >
-        </a>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-label="Abrir menú"
-          aria-controls="menu-principal"
-          aria-expanded="false"
-        >
-          ☰
-        </button>
-        <nav
-          class="site-nav"
-          id="menu-principal"
-          aria-label="Navegación principal"
-        >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contacto | D&S Mediagroup</title>
+  <meta name="description" content="Contacto de D&S Mediagroup para solicitar propuestas publicitarias." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/logo-ds.png" alt="D&amp;S Media Group" width="205" height="168" />
+        <span class="brand-text"><small>Agencia integral de medios</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="menu-principal"
+        aria-expanded="false">
+        ☰
+      </button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="medios.html">Medios</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+        <a class="nav-cta" href="contacto.html">Solicitar propuesta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="hero">
+      <div class="container">
+        <p class="eyebrow">Contacto</p>
+        <h1>Hablemos de tu campaña</h1>
+        <p>
+          Contanos qué objetivos tenés y te preparamos una propuesta a medida.
+        </p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Datos de contacto</h2>
+        </div>
+        <form id="formulario-consulta" action="https://formsubmit.co/dysgroupok@gmail.com" method="POST">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" name="nombre" type="text" required />
+
+          <label for="empresa">Empresa (opcional)</label>
+          <input id="empresa" name="empresa" type="text" />
+
+          <label for="telefono">Teléfono / WhatsApp</label>
+          <input id="telefono" name="telefono" type="tel" />
+
+          <label for="email">Tu email</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="medio">Medio de interés</label>
+          <select id="medio" name="medio" required>
+            <option value="">Elegí una opción</option>
+            <option>TV</option>
+            <option>Vía Pública - CABA</option>
+            <option>Vía Pública - Vicente López</option>
+            <option>Vía Pública - San Isidro</option>
+            <option>Vía Pública - La Plata</option>
+            <option>Vía Pública - Pilar</option>
+            <option>Vía Pública - Rosario</option>
+            <option>Vía Pública - Córdoba</option>
+            <option>Vía Pública - Mendoza</option>
+            <option>Colectivos</option>
+            <option>Trenes</option>
+            <option>Cines</option>
+            <option>Aeropuertos</option>
+            <option>Otro</option>
+          </select>
+
+          <label for="mensaje">Contanos qué necesitás</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+          <input type="hidden" name="_subject" value="Nueva consulta web — D&S Mediagroup" />
+          <input type="hidden" name="_template" value="table" />
+
+          <div class="form-acciones">
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </div>
+        </form>
+        <div class="contacto-directo">
+          <div class="contacto-directo-head">
+            <h2>Contacto directo</h2>
+            <p>¿Preferís escribirnos directo? Elegí el canal que te resulte más cómodo.</p>
+          </div>
+
+          <div class="contacto-canales">
+            <a class="contacto-canal contacto-canal--wa" data-wa="5491133011495" href="https://wa.me/5491133011495"
+              aria-label="Escribir por WhatsApp al 11 3301-1495">
+              <span class="contacto-canal-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
+              </span>
+              <span class="contacto-canal-info">
+                <span class="contacto-canal-etiqueta">WhatsApp</span>
+                <strong class="contacto-canal-dato">11 3301-1495</strong>
+              </span>
+              <span class="contacto-canal-accion" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+
+            <a class="contacto-canal contacto-canal--wa" data-wa="5491154007302" href="https://wa.me/5491154007302"
+              aria-label="Escribir por WhatsApp al 11 5400-7302">
+              <span class="contacto-canal-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
+              </span>
+              <span class="contacto-canal-info">
+                <span class="contacto-canal-etiqueta">WhatsApp</span>
+                <strong class="contacto-canal-dato">11 5400-7302</strong>
+              </span>
+              <span class="contacto-canal-accion" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+
+            <a class="contacto-canal contacto-canal--mail" data-mail="dysmedios.info@gmail.com"
+              href="mailto:dysmedios.info@gmail.com" aria-label="Escribir un email a dysmedios.info@gmail.com">
+              <span class="contacto-canal-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round" focusable="false">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+                  <path d="m4 7.5 8 5.5 8-5.5" />
+                </svg>
+              </span>
+              <span class="contacto-canal-info">
+                <span class="contacto-canal-etiqueta">Email</span>
+                <strong class="contacto-canal-dato">dysmedios.info@gmail.com</strong>
+              </span>
+              <span class="contacto-canal-accion" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <p class="contacto-extra">
+            Carlos Calvo 3655, C1230AEC · CABA, Buenos Aires, Argentina ·
+            <a href="https://www.instagram.com/dysmediagroupmkt/" target="_blank" rel="noopener">Instagram:
+              @dysmediagroupmkt</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-logo-box" href="index.html" aria-label="D&amp;S Mediagroup - Inicio">
+            <img src="assets/img/logo-ds.png" alt="D&amp;S Mediagroup" width="205" height="168" />
+          </a>
+          <p>
+            Central de medios publicitarios. Planificamos y gestionamos pauta
+            publicitaria en TV, vía pública, colectivos, cines y aeropuertos en
+            todo el país.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contacto</h3>
+          <ul>
+            <li>
+              <a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp 11 3301-1495</a>
+              <br>
+              <a href="https://wa.me/5491154007302" target="_blank" rel="noopener">WhatsApp 11 5400-7302</a>
+            </li>
+            <li><a href="mailto:dysmedios.info@gmail.com">dysmedios.info@gmail.com</a></li>
+            <li>Carlos Calvo 3655<br />CABA, Argentina</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Secciones</h3>
           <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="medios.html">Medios</a></li>
             <li><a href="nosotros.html">Nosotros</a></li>
-            <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
           </ul>
-          <a class="nav-cta" href="contacto.html">Solicitar propuesta</a>
-        </nav>
-      </div>
-    </header>
+        </div>
 
-    <main id="contenido">
-      <div class="hero">
-        <div class="container">
-          <p class="eyebrow">Contacto</p>
-          <h1>Hablemos de tu campaña</h1>
-          <p>
-            Contanos qué objetivos tenés y te preparamos una propuesta a medida.
-          </p>
+        <div class="footer-col">
+          <h3>Redes</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/dysmediagroupmkt/" target="_blank" rel="noopener">Instagram
+                @dysmediagroupmkt</a></li>
+            <li><a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
         </div>
       </div>
 
-      <section>
-        <div class="container">
-          <div class="section-head">
-            <h2>Datos de contacto</h2>
-          </div>
-          <form
-            id="formulario-consulta"
-            action="https://formsubmit.co/dysgroupok@gmail.com"
-            method="POST"
-          >
-            <label for="nombre">Nombre y apellido</label>
-            <input id="nombre" name="nombre" type="text" required />
-
-            <label for="empresa">Empresa (opcional)</label>
-            <input id="empresa" name="empresa" type="text" />
-
-            <label for="telefono">Teléfono / WhatsApp</label>
-            <input id="telefono" name="telefono" type="tel" />
-
-            <label for="email">Tu email</label>
-            <input id="email" name="email" type="email" required />
-
-            <label for="medio">Medio de interés</label>
-            <select id="medio" name="medio" required>
-              <option value="">Elegí una opción</option>
-              <option>TV</option>
-              <option>Vía Pública - CABA</option>
-              <option>Vía Pública - Vicente López</option>
-              <option>Vía Pública - San Isidro</option>
-              <option>Vía Pública - La Plata</option>
-              <option>Vía Pública - Pilar</option>
-              <option>Vía Pública - Rosario</option>
-              <option>Vía Pública - Córdoba</option>
-              <option>Vía Pública - Mendoza</option>
-              <option>Colectivos</option>
-              <option>Trenes</option>
-              <option>Cines</option>
-              <option>Aeropuertos</option>
-              <option>Otro</option>
-            </select>
-
-            <label for="mensaje">Contanos qué necesitás</label>
-            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
-
-            <input
-              type="hidden"
-              name="_subject"
-              value="Nueva consulta web — D&S Mediagroup"
-            />
-            <input type="hidden" name="_template" value="table" />
-
-            <div class="form-acciones">
-              <button type="submit" class="btn btn-primary">Enviar</button>
-            </div>
-          </form>
-          <div class="contacto-directo">
-            <h2>Contacto directo</h2>
-            <div class="grid">
-              <article class="card">
-                <h3>Alejandro Tojo</h3>
-                <div class="contacto-lista">
-                  <a
-                    class="contacto-enlace"
-                    data-wa="5491133011495"
-                    href="https://wa.me/5491133011495"
-                  >
-                    WhatsApp <small>11 3301-1495</small>
-                  </a>
-                  <a
-                    class="contacto-enlace"
-                    data-mail="dysgroupok@gmail.com"
-                    href="mailto:dysgroupok@gmail.com"
-                  >
-                    dysgroupok@gmail.com
-                  </a>
-                </div>
-              </article>
-
-              <article class="card">
-                <h3>Graciela Rodríguez</h3>
-                <div class="contacto-lista">
-                  <a
-                    class="contacto-enlace"
-                    data-wa="5491154007302"
-                    href="https://wa.me/5491154007302"
-                  >
-                    WhatsApp <small>11 5400-7302</small>
-                  </a>
-                  <a
-                    class="contacto-enlace"
-                    data-mail="gracieladys@gmail.com"
-                    href="mailto:gracieladys@gmail.com"
-                  >
-                    gracieladys@gmail.com
-                  </a>
-                </div>
-              </article>
-            </div>
-            <p class="contacto-extra">
-              Carlos Calvo 3655, C1230AEC · CABA, Buenos Aires, Argentina ·
-              <a href="https://www.instagram.com/dysmediagroupmkt/" target="_blank" rel="noopener">Instagram: @dysmediagroupmkt</a>
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a class="footer-logo-box" href="index.html" aria-label="D&amp;S Mediagroup - Inicio">
-              <img src="assets/img/logo-ds.png" alt="D&amp;S Mediagroup" width="205" height="168" />
-            </a>
-            <p>
-              Central de medios publicitarios. Planificamos y gestionamos pauta
-              publicitaria en TV, vía pública, colectivos, cines y aeropuertos en
-              todo el país.
-            </p>
-          </div>
-
-          <div class="footer-col">
-            <h3>Contacto</h3>
-            <ul>
-              <li><a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp 11 3301-1495</a></li>
-              <li><a href="mailto:dysgroupok@gmail.com">dysgroupok@gmail.com</a></li>
-              <li>Carlos Calvo 3655<br />CABA, Argentina</li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h3>Secciones</h3>
-            <ul>
-              <li><a href="index.html">Inicio</a></li>
-              <li><a href="medios.html">Medios</a></li>
-              <li><a href="nosotros.html">Nosotros</a></li>
-              <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h3>Redes</h3>
-            <ul>
-              <li><a href="https://www.instagram.com/dysmediagroupmkt/" target="_blank" rel="noopener">Instagram @dysmediagroupmkt</a></li>
-              <li><a href="https://wa.me/5491133011495" target="_blank" rel="noopener">WhatsApp</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>© <span data-year>2026</span> D&amp;S Mediagroup. Todos los derechos reservados.</p>
-          <p>Agencia integral de medios</p>
-        </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> D&amp;S Mediagroup. Todos los derechos reservados.</p>
+        <p>Agencia integral de medios</p>
       </div>
-    </footer>
+    </div>
+  </footer>
 
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/formulario.js"></script>
-  </body>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/formulario.js"></script>
+</body>
+
 </html>

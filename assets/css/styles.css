@@ -1916,41 +1916,184 @@ section {
   margin-top: 0.5rem;
 }
 
-/* Enlaces de contacto directo */
-.contacto-lista {
-  display: grid;
-  gap: 0.55rem;
-  margin-top: 0.9rem;
+/* Contacto directo */
+.contacto-directo {
+  margin-top: clamp(2.75rem, 5vw, 3.75rem);
 }
 
-.contacto-enlace {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  text-decoration: none;
+.contacto-directo-head {
+  max-width: 60ch;
+  margin-bottom: 1.4rem;
+}
+
+.contacto-directo-head h2 {
+  margin: 0 0 0.4rem;
   color: var(--navy);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.35rem;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
-.contacto-enlace:hover {
-  color: var(--accent-dark);
-  border-bottom-color: var(--accent);
-}
-
-.contacto-enlace small {
+.contacto-directo-head p {
+  margin: 0;
   color: var(--ink-soft);
-  font-weight: 400;
 }
 
-.contacto-directo h2 {
-  margin-top: 3rem;
+.contacto-canales {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contacto-canal {
+  --canal-icono-bg: #25d366;
+  --canal-icono-ink: var(--white);
+  --canal-icono-sombra: rgba(18, 140, 126, 0.32);
+  --canal-etiqueta: #0b7a45;
+  --canal-borde-hover: #25d366;
+  --canal-sombra-hover: rgba(18, 140, 126, 0.22);
+  --canal-accion-bg: #e7f8ee;
+  --canal-accion-ink: #0b7a45;
+  --canal-accion-bg-hover: #25d366;
+  --canal-accion-ink-hover: var(--white);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(280px 170px at 100% 0%, rgba(37, 211, 102, 0.13), transparent 70%),
+    linear-gradient(135deg, #f5fdf8 0%, var(--white) 62%);
   color: var(--navy);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.contacto-canal::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--canal-icono-bg);
+  pointer-events: none;
+}
+
+.contacto-canal:hover {
+  color: var(--navy);
+  border-color: var(--canal-borde-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px var(--canal-sombra-hover);
+}
+
+.contacto-canal:focus-visible {
+  outline-color: var(--accent-dark);
+}
+
+.contacto-canal-icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--canal-icono-bg);
+  color: var(--canal-icono-ink);
+  box-shadow: 0 10px 22px var(--canal-icono-sombra);
+}
+
+.contacto-canal-icono svg {
+  width: 27px;
+  height: 27px;
+}
+
+.contacto-canal-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.contacto-canal-etiqueta {
+  color: var(--canal-etiqueta);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.contacto-canal-dato {
+  color: inherit;
+  font-size: clamp(1.1rem, 1.7vw, 1.34rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.contacto-canal-accion {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--canal-accion-bg);
+  color: var(--canal-accion-ink);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.contacto-canal-accion svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contacto-canal:hover .contacto-canal-accion {
+  background: var(--canal-accion-bg-hover);
+  color: var(--canal-accion-ink-hover);
+  transform: translateX(3px);
+}
+
+/* Tarjeta de email: banda navy de ancho completo */
+.contacto-canal--mail {
+  --canal-icono-bg: var(--gold);
+  --canal-icono-ink: #10273d;
+  --canal-icono-sombra: rgba(224, 161, 58, 0.28);
+  --canal-etiqueta: #f3c373;
+  --canal-borde-hover: rgba(224, 161, 58, 0.85);
+  --canal-sombra-hover: rgba(7, 24, 38, 0.32);
+  --canal-accion-bg: rgba(255, 255, 255, 0.1);
+  --canal-accion-ink: var(--gold);
+  --canal-accion-bg-hover: var(--gold);
+  --canal-accion-ink-hover: #10273d;
+  grid-column: 1 / -1;
+  padding-block: 1.35rem;
+  border-color: transparent;
+  background:
+    radial-gradient(460px 220px at 100% 0%, rgba(36, 180, 208, 0.24), transparent 70%),
+    radial-gradient(360px 200px at 0% 100%, rgba(224, 161, 58, 0.14), transparent 70%),
+    linear-gradient(135deg, #12314e 0%, var(--navy) 45%, var(--navy-deep) 100%);
+  color: var(--white);
+  box-shadow: 0 16px 36px rgba(7, 24, 38, 0.22);
+}
+
+.contacto-canal--mail:hover {
+  color: var(--white);
+}
+
+.contacto-canal--mail .contacto-canal-dato {
+  overflow-wrap: anywhere;
 }
 
 .contacto-extra {
-  margin-top: 1.5rem;
+  margin: 1.5rem 0 0;
   color: var(--ink-soft);
   font-size: 0.95rem;
 }
@@ -2357,6 +2500,56 @@ section {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
+  .contacto-canales {
+    gap: 0.75rem;
+  }
+
+  .contacto-canal--wa {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.95rem 0.75rem 1rem 0.95rem;
+  }
+
+  .contacto-canal--wa .contacto-canal-accion {
+    display: none;
+  }
+
+  .contacto-canal-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .contacto-canal-icono svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .contacto-canal--wa .contacto-canal-dato {
+    font-size: clamp(0.98rem, 4.4vw, 1.08rem);
+  }
+
+  .contacto-canal--mail {
+    gap: 0.8rem;
+    padding: 1.1rem 0.9rem 1.1rem 1rem;
+  }
+
+  .contacto-canal--mail .contacto-canal-dato {
+    font-size: clamp(1rem, 4.2vw, 1.18rem);
+  }
+
+  .contacto-canal--mail .contacto-canal-accion {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 350px) {
+  .contacto-canal--mail .contacto-canal-accion {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
@@ -2436,5 +2629,15 @@ section {
   .marcas-grupo li {
     height: auto;
     min-height: 46px;
+  }
+
+  .contacto-canal,
+  .contacto-canal-accion {
+    transition: none;
+  }
+
+  .contacto-canal:hover,
+  .contacto-canal:hover .contacto-canal-accion {
+    transform: none;
   }
 }
