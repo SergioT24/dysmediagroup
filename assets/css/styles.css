@@ -996,7 +996,9 @@ section {
 .galeria {
   display: grid;
   gap: 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* auto-fill (no auto-fit): deja las columnas vacías, así una galería con una
+     sola foto mantiene el mismo tamaño de miniatura que las demás. */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   margin: 1.25rem 0 1.5rem;
 }
 
