@@ -57,12 +57,49 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === lightbox) lightbox.close();
   });
 
-  // Si se llega desde Inicio con un hash (ej. medios.html#via-publica),
-  // se abre la pestaña correspondiente y se hace scroll hasta las pestañas.
+  // Ciudades de Vía Pública: slug del hash -> id de la pestaña interna.
+  // Así Inicio puede enlazar directo a cada ciudad (ej. medios.html#via-publica-pilar).
+  const CIUDADES = {
+    caba: 'tab-caba',
+    'vicente-lopez': 'tab-VL',
+    'san-isidro': 'tab-SI',
+    'la-plata': 'tab-la-plata',
+    pilar: 'tab-pilar',
+    rosario: 'tab-rosario',
+    cordoba: 'tab-cordoba',
+    mendoza: 'tab-mendoza',
+  };
+
+  function normalizarHash(valor) {
+    try {
+      return decodeURIComponent(valor)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    } catch {
+      return valor.toLowerCase();
+    }
+  }
+
+  // Si se llega desde Inicio con un hash (ej. medios.html#via-publica o
+  // medios.html#via-publica-pilar), se abre la pestaña/ciudad correspondiente
+  // y se hace scroll hasta las pestañas.
   function activarDesdeHash() {
-    const hash = window.location.hash.slice(1);
+    const hash = normalizarHash(window.location.hash.slice(1));
     if (!hash) return;
-    const tab = document.getElementById(`tab-${hash}`);
+
+    let tab = document.getElementById(`tab-${hash}`);
+    let ciudad = null;
+
+    if (!tab) {
+      const slug = hash.startsWith('via-publica-') ? hash.slice('via-publica-'.length) : hash;
+      const ciudadId = CIUDADES[slug];
+      if (!ciudadId) return;
+      tab = document.getElementById('tab-via-publica');
+      ciudad = document.getElementById(ciudadId);
+      if (ciudad) ciudad.click();
+    }
+
     if (!tab) return;
     tab.click();
     const grupo = tab.closest('.tabs');
