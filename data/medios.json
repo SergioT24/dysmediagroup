@@ -451,9 +451,66 @@
     {
       "slug": "radio",
       "titulo": "Radio",
-      "descripcion": "Publicidad en Radio: URBANA PLAY",
+      "descripcion": "Publicidad en Radio",
       "tipo": "galeria",
-      "imagenes": [],
+      "imagenes": [
+        {
+          "src": "assets/img/medios/radio-de-aca-en-mas-896efa.webp",
+          "alt": "De acá en más",
+          "epigrafe": "De acá en más",
+          "ancho": 946,
+          "alto": 996
+        },
+        {
+          "src": "assets/img/medios/radio-musica-es-todo-0971b4.webp",
+          "alt": "Música es todo",
+          "epigrafe": "Música es todo",
+          "ancho": 972,
+          "alto": 993
+        },
+        {
+          "src": "assets/img/medios/radio-olvidate-de-todo-945720.webp",
+          "alt": "Olvidate de todo",
+          "epigrafe": "Olvidate de todo",
+          "ancho": 970,
+          "alto": 990
+        },
+        {
+          "src": "assets/img/medios/radio-perros-de-la-calle-79e2f0.webp",
+          "alt": "Perros de la calle",
+          "epigrafe": "Perros de la calle",
+          "ancho": 971,
+          "alto": 982
+        },
+        {
+          "src": "assets/img/medios/radio-punto-caramelo-dc197b.webp",
+          "alt": "Punto Caramelo",
+          "epigrafe": "Punto Caramelo",
+          "ancho": 972,
+          "alto": 1049
+        },
+        {
+          "src": "assets/img/medios/radio-todo-pasa-4e5e3e.webp",
+          "alt": "Todo pasa",
+          "epigrafe": "Todo pasa",
+          "ancho": 973,
+          "alto": 992
+        },
+        {
+          "src": "assets/img/medios/radio-urbana-play-bac419.webp",
+          "alt": "Urbana play",
+          "epigrafe": "Urbana play",
+          "ancho": 1200,
+          "alto": 675
+        },
+        {
+          "src": "assets/img/medios/radio-vuelta-y-media-092f86.webp",
+          "alt": "Vuelta y media",
+          "epigrafe": "Vuelta y media",
+          "ancho": 973,
+          "alto": 983
+        }
+      ],
       "ciudades": []
     }
   ]
