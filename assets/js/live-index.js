@@ -18,6 +18,10 @@
   }
 
   function coverFor(medium) {
+    if (medium.tipo === 'secciones') {
+      var section = (medium.secciones || []).find(function (item) { return item.imagenes && item.imagenes.length; });
+      if (section) return section.imagenes[0];
+    }
     if (medium.tipo === 'ciudades') {
       var city = (medium.ciudades || []).find(function (item) { return item.imagenes && item.imagenes.length; });
       if (city) return city.imagenes[0];

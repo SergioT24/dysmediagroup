@@ -37,7 +37,7 @@ const NAME_RE = /^[a-z0-9][a-z0-9-]{0,79}\.webp$/;
 const SHA_RE = /^[0-9a-f]{40,64}$/;
 const EMAIL_RE = /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/;
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-const TIPOS = new Set(['galeria', 'logos', 'ciudades']);
+const TIPOS = new Set(['galeria', 'logos', 'ciudades', 'secciones']);
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -303,14 +303,38 @@ function normalizarDatos(crudo) {
         const imagenes = crudasImg.map((img, j) => normalizarImagen(img, `«${titulo}» / «${nombre}» / imagen #${j + 1}`));
         return { slug: cslug, nombre, descripcion: cdesc, imagenes };
       });
-      return { slug, titulo, descripcion, tipo, imagenes: [], ciudades };
+      return { slug, titulo, descripcion, tipo, imagenes: [], ciudades, secciones: [] };
+    }
+
+    if (tipo === 'secciones') {
+      const crudas = Array.isArray(rubro.secciones) ? rubro.secciones : [];
+      if (crudas.length > MAX_CIUDADES) throw new HttpError(400, `«${titulo}»: no se pueden superar las ${MAX_CIUDADES} secciones.`);
+      const slugsSecciones = new Set();
+      const secciones = crudas.map((seccion, i) => {
+        if (!seccion || typeof seccion !== 'object') throw new HttpError(400, `«${titulo}» / título #${i + 1}: datos inválidos.`);
+        const sslug = String(seccion.slug ?? '').trim();
+        if (!SLUG_RE.test(sslug) || sslug.length > 80) throw new HttpError(400, `«${titulo}» / título #${i + 1}: enlace público inválido.`);
+        if (slugsSecciones.has(sslug)) throw new HttpError(400, `«${titulo}»: hay dos títulos internos con el mismo enlace público («${sslug}»).`);
+        slugsSecciones.add(sslug);
+        const nombre = limpio(seccion.nombre);
+        if (!nombre) throw new HttpError(400, `«${titulo}» / título #${i + 1}: falta el nombre.`);
+        if (nombre.length > 80) throw new HttpError(400, `«${titulo}» / «${nombre}»: el nombre supera los 80 caracteres.`);
+        const sdesc = limpio(seccion.descripcion);
+        if (sdesc.length > 300) throw new HttpError(400, `«${titulo}» / «${nombre}»: la descripción supera los 300 caracteres.`);
+        const crudasImg = Array.isArray(seccion.imagenes) ? seccion.imagenes : [];
+        if (crudasImg.length > MAX_IMAGENES_POR_BLOQUE) throw new HttpError(400, `«${titulo}» / «${nombre}»: demasiadas imágenes.`);
+        totalImagenes += crudasImg.length;
+        const imagenes = crudasImg.map((img, j) => normalizarImagen(img, `«${titulo}» / «${nombre}» / imagen #${j + 1}`));
+        return { slug: sslug, nombre, descripcion: sdesc, imagenes };
+      });
+      return { slug, titulo, descripcion, tipo, imagenes: [], ciudades: [], secciones };
     }
 
     const crudasImg = Array.isArray(rubro.imagenes) ? rubro.imagenes : [];
     if (crudasImg.length > MAX_IMAGENES_POR_BLOQUE) throw new HttpError(400, `«${titulo}»: demasiadas imágenes.`);
     totalImagenes += crudasImg.length;
     const imagenes = crudasImg.map((img, i) => normalizarImagen(img, `«${titulo}» / imagen #${i + 1}`));
-    return { slug, titulo, descripcion, tipo, imagenes, ciudades: [] };
+    return { slug, titulo, descripcion, tipo, imagenes, ciudades: [], secciones: [] };
   });
 
   if (totalImagenes > MAX_IMAGENES_TOTAL) throw new HttpError(400, `No se pueden superar las ${MAX_IMAGENES_TOTAL} imágenes en total.`);

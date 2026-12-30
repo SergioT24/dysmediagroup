@@ -17,7 +17,7 @@ const END_MARK = '<!-- MEDIOS-OPTIONS:END -->';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const IMG_RE = /^assets\/img\/medios\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:webp|png|jpe?g|svg)$/i;
-const TIPOS = new Set(['galeria', 'logos', 'ciudades']);
+const TIPOS = new Set(['galeria', 'logos', 'ciudades', 'secciones']);
 
 function fallar(mensaje) {
   throw new Error(`[build] ${mensaje}`);
@@ -94,9 +94,30 @@ function normalizarRubro(rubro, indice) {
     if (new Set(ciudades.map((c) => c.slug)).size !== ciudades.length) {
       fallar(`${titulo}: hay ciudades con slug repetido`);
     }
-    return { slug, titulo, descripcion, tipo, imagenes: [], ciudades };
+    return { slug, titulo, descripcion, tipo, imagenes: [], ciudades, secciones: [] };
   }
-  return { slug, titulo, descripcion, tipo, imagenes, ciudades: [] };
+  if (tipo === 'secciones') {
+    const secciones = (Array.isArray(rubro.secciones) ? rubro.secciones : []).map((seccion, i) => {
+      if (!seccion || typeof seccion !== 'object') fallar(`${titulo} / título #${i + 1}: inválido`);
+      const sslug = String(seccion.slug ?? '').trim();
+      if (!SLUG_RE.test(sslug)) fallar(`${titulo} / título #${i + 1}: slug inválido (${sslug || 'vacío'})`);
+      const nombre = limpio(seccion.nombre);
+      if (!nombre) fallar(`${titulo} / ${sslug}: falta el nombre`);
+      return {
+        slug: sslug,
+        nombre,
+        descripcion: limpio(seccion.descripcion),
+        imagenes: (Array.isArray(seccion.imagenes) ? seccion.imagenes : []).map((img, j) =>
+          normalizarImagen(img, `${titulo} / ${nombre} / imagen ${j + 1}`)
+        ),
+      };
+    });
+    if (new Set(secciones.map((s) => s.slug)).size !== secciones.length) {
+      fallar(`${titulo}: hay títulos internos con slug repetido`);
+    }
+    return { slug, titulo, descripcion, tipo, imagenes: [], ciudades: [], secciones };
+  }
+  return { slug, titulo, descripcion, tipo, imagenes, ciudades: [], secciones: [] };
 }
 
 function normalizarDatos(crudo) {
@@ -146,6 +167,31 @@ function urlContacto(valorMedio) {
 function botonPropuesta(valorMedio, indentacion) {
   const pad = ' '.repeat(indentacion);
   return `${pad}<a class="btn btn-primary" href="${esc(urlContacto(valorMedio))}">Solicitar propuesta</a>`;
+}
+
+function renderSeccion(rubro, seccion, esPrimera) {
+  const idBase = `${rubro.slug}-${seccion.slug}`;
+  const valorMedio = `${rubro.titulo} - ${seccion.nombre}`;
+  const attrs = [
+    'type="button"', 'class="subtab"', 'role="tab"',
+    `id="tab-${idBase}"`, `aria-controls="panel-${idBase}"`,
+    `aria-selected="${esPrimera}"`, `tabindex="${esPrimera ? 0 : -1}"`,
+  ].join(' ');
+  const panelAttrs = [
+    'class="subtabpanel"', 'role="tabpanel"', `id="panel-${idBase}"`,
+    `aria-labelledby="tab-${idBase}"`, esPrimera ? '' : 'hidden',
+  ].filter(Boolean).join(' ');
+  return {
+    tab: [`<button ${attrs}>`, `  ${esc(seccion.nombre)}`, '</button>'].join('\n'),
+    panel: [
+      `<div ${panelAttrs}>`,
+      `  <h3>${esc(seccion.nombre)}</h3>`,
+      seccion.descripcion ? `  <p>${esc(seccion.descripcion)}</p>` : '',
+      renderGaleria(seccion.imagenes).split('\n').filter(Boolean).map((l) => `  ${l}`).join('\n'),
+      botonPropuesta(valorMedio, 2),
+      '</div>',
+    ].filter(Boolean).join('\n'),
+  };
 }
 
 function renderCiudad(rubro, ciudad, esPrimera) {
@@ -219,6 +265,22 @@ function renderPanel(rubro, esPrimero) {
     } else {
       partes.push(
         '  <p class="proximamente">Estamos sumando opciones para esta sección. Consultanos por alternativas.</p>'
+      );
+    }
+  } else if (rubro.tipo === 'secciones') {
+    if (rubro.secciones.length) {
+      const secciones = rubro.secciones.map((s, i) => renderSeccion(rubro, s, i === 0));
+      partes.push('  <div class="subtabs" role="tablist" aria-label="Títulos internos de ' + esc(rubro.titulo) + '">');
+      for (const s of secciones) {
+        partes.push(...s.tab.split('\n').map((l) => `    ${l}`));
+      }
+      partes.push('  </div>');
+      for (const s of secciones) {
+        partes.push(...s.panel.split('\n').map((l) => `  ${l}`));
+      }
+    } else {
+      partes.push(
+        '  <p class="proximamente">Estamos sumando títulos internos para esta sección. Consultanos por alternativas.</p>'
       );
     }
   } else if (rubro.tipo === 'logos') {

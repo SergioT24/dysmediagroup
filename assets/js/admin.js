@@ -17,7 +17,7 @@
   var CALIDAD = 0.82;
   var SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   var IMG_RE = /^assets\/img\/medios\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:webp|png|jpe?g|svg)$/i;
-  var TIPOS_GALERIA = ['galeria', 'logos'];
+  var TIPOS_GALERIA = ['galeria', 'logos', 'secciones'];
 
   var esLocal = ['127.0.0.1', 'localhost', '::1', '[::1]'].indexOf(location.hostname) !== -1;
   var params = new URLSearchParams(location.search);
@@ -32,6 +32,7 @@
     sha: null,
     selectedRubro: null,
     selectedCity: null,
+    selectedSection: null,
     dirty: false,
     saving: false,
     savingStatus: '',
@@ -255,8 +256,12 @@
     copia.rubros.forEach(function (r) {
       if (!Array.isArray(r.imagenes)) r.imagenes = [];
       if (!Array.isArray(r.ciudades)) r.ciudades = [];
+      if (!Array.isArray(r.secciones)) r.secciones = [];
       r.ciudades.forEach(function (c) {
         if (!Array.isArray(c.imagenes)) c.imagenes = [];
+      });
+      r.secciones.forEach(function (s) {
+        if (!Array.isArray(s.imagenes)) s.imagenes = [];
       });
     });
     return copia;
@@ -293,9 +298,38 @@
               imagenes: c.imagenes.map(function (img) { return serializarImagen(img, r.titulo + ' - ' + c.nombre); }),
             };
           });
+          base.secciones = [];
+        } else if (r.tipo === 'secciones') {
+          base.imagenes = [];
+          base.ciudades = [];
+          base.secciones = r.secciones.map(function (s) {
+            return {
+              slug: s.slug,
+              nombre: String(s.nombre || '').trim(),
+              descripcion: String(s.descripcion || '').trim(),
+              imagenes: s.imagenes.map(function (img) { return serializarImagen(img, r.titulo + ' - ' + s.nombre); }),
+            };
+          });
+        } else if (r.tipo === 'secciones') {
+          var slugsSecciones = new Set();
+          r.secciones.forEach(function (s, si) {
+            s.nombre = String(s.nombre || '').trim();
+            s.descripcion = String(s.descripcion || '').trim();
+            var etiquetaSeccion = s.nombre || ('título #' + (si + 1));
+            if (!s.nombre) registrar({ mensaje: 'Un título interno de «' + r.titulo + '» necesita un nombre.', rubro: r, seccion: s, campo: 'seccion-nombre' });
+            if (!SLUG_RE.test(s.slug || '')) registrar({ mensaje: 'El enlace público de «' + etiquetaSeccion + '» no es válido.', rubro: r, seccion: s, campo: 'seccion-nombre' });
+            if (slugsSecciones.has(s.slug)) registrar({ mensaje: 'El título «' + etiquetaSeccion + '» tiene un enlace repetido dentro de ' + r.titulo + '.', rubro: r, seccion: s, campo: 'seccion-nombre' });
+            slugsSecciones.add(s.slug);
+            s.imagenes.forEach(function (img, ii) {
+              if (!img._blob && !IMG_RE.test(img.src || '')) {
+                registrar({ mensaje: 'Falta la imagen #' + (ii + 1) + ' de «' + etiquetaSeccion + '». Reemplazala o eliminala.', rubro: r, seccion: s, imgIndex: ii });
+              }
+            });
+          });
         } else {
           base.imagenes = r.imagenes.map(function (img) { return serializarImagen(img, r.titulo); });
           base.ciudades = [];
+          base.secciones = [];
         }
         return base;
       }),
@@ -308,6 +342,9 @@
       r.imagenes.forEach(function (img) { lista.push(img); });
       r.ciudades.forEach(function (c) {
         c.imagenes.forEach(function (img) { lista.push(img); });
+      });
+      r.secciones.forEach(function (s) {
+        s.imagenes.forEach(function (img) { lista.push(img); });
       });
     });
     return lista;
@@ -331,6 +368,14 @@
       return {
         tipo: 'ciudad', rubro: r, ciudad: c, imagenes: c.imagenes,
         slugBase: r.slug + '-' + c.slug, fallbackAlt: r.titulo + ' - ' + c.nombre,
+      };
+    }
+    if (r.tipo === 'secciones') {
+      var s = state.selectedSection;
+      if (!s) return null;
+      return {
+        tipo: 'seccion', rubro: r, ciudad: null, seccion: s, imagenes: s.imagenes,
+        slugBase: r.slug + '-' + s.slug, fallbackAlt: r.titulo + ' - ' + s.nombre,
       };
     }
     return { tipo: 'rubro', rubro: r, ciudad: null, imagenes: r.imagenes, slugBase: r.slug, fallbackAlt: r.titulo };
@@ -466,6 +511,7 @@
       state.deployWarning = '';
       state.selectedRubro = datos.rubros[0] || null;
       state.selectedCity = datos.rubros[0] && datos.rubros[0].tipo === 'ciudades' ? (datos.rubros[0].ciudades[0] || null) : null;
+      state.selectedSection = datos.rubros[0] && datos.rubros[0].tipo === 'secciones' ? (datos.rubros[0].secciones[0] || null) : null;
       pintarApp();
     }).catch(function (err) {
       if (err && (err.status === 401 || err.status === 403)) {
@@ -597,6 +643,36 @@
     '</div>';
   }
 
+  function renderEditorSeccion(r, s, indiceSeccion) {
+    var ctx = {
+      tipo: 'galeria', rubro: r, seccion: s, imagenes: s.imagenes,
+      slugBase: r.slug + '-' + s.slug, fallbackAlt: r.titulo + ' - ' + s.nombre,
+    };
+    return '<div class="city-editor" data-seccion-editor>' +
+      '<div class="editor-head editor-head--sub">' +
+        '<div>' +
+          '<p class="admin-eyebrow">Título interno</p>' +
+          '<h3 id="seccion-titulo-vivo">' + esc(s.nombre || 'Sin nombre') + '</h3>' +
+          '<p class="editor-meta">Enlace público: <code data-slug-seccion>medios.html#' + esc(r.slug + '-' + s.slug) + '</code></p>' +
+        '</div>' +
+        '<div class="editor-head-actions">' +
+          '<button type="button" class="btn-admin btn-admin--ghost btn-admin--sm" data-action="seccion-up"' + (indiceSeccion === 0 ? ' disabled' : '') + '>↑ Subir</button>' +
+          '<button type="button" class="btn-admin btn-admin--ghost btn-admin--sm" data-action="seccion-down"' + (indiceSeccion === r.secciones.length - 1 ? ' disabled' : '') + '>↓ Bajar</button>' +
+          '<button type="button" class="btn-admin btn-admin--danger btn-admin--sm" data-action="seccion-delete">Quitar título</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="campo-grid">' +
+        '<label class="campo"><span>Título interno</span>' +
+          '<input type="text" id="seccion-nombre" value="' + esc(s.nombre || '') + '" maxlength="60" autocomplete="off" placeholder="Ej.: Canal 13, TN, FM Principal..." />' +
+        '</label>' +
+        '<label class="campo"><span>Descripción</span>' +
+          '<input type="text" id="seccion-descripcion" value="' + esc(s.descripcion || '') + '" maxlength="180" autocomplete="off" placeholder="Texto breve de esta sección." />' +
+        '</label>' +
+      '</div>' +
+      renderImagenesBloque(s.imagenes, ctx) +
+    '</div>';
+  }
+
   function renderEditorCiudad(r, c, indiceCiudad) {
     var ctx = {
       tipo: 'galeria', rubro: r, ciudad: c, imagenes: c.imagenes,
@@ -639,13 +715,17 @@
     if (r.tipo === 'ciudades' && r.ciudades.indexOf(state.selectedCity) === -1) {
       state.selectedCity = r.ciudades[0] || null;
     }
+    if (r.tipo === 'secciones' && r.secciones.indexOf(state.selectedSection) === -1) {
+      state.selectedSection = r.secciones[0] || null;
+    }
     var i = indiceDeRubro(r);
     var esCiudades = r.tipo === 'ciudades';
+    var esSecciones = r.tipo === 'secciones';
     var html = '';
 
     html += '<div class="editor-head">' +
       '<div>' +
-        '<p class="admin-eyebrow">' + (esCiudades ? 'Rubro con ciudades' : r.tipo === 'logos' ? 'Rubro · logos' : 'Rubro · galería') + '</p>' +
+        '<p class="admin-eyebrow">' + (esCiudades ? 'Rubro con ciudades' : esSecciones ? 'Rubro · títulos internos' : r.tipo === 'logos' ? 'Rubro · logos' : 'Rubro · galería') + '</p>' +
         '<h2 id="editor-titulo">' + esc(r.titulo || 'Sin título') + '</h2>' +
         '<p class="editor-meta">Enlace público: <code data-slug-rubro>medios.html#' + esc(r.slug) + '</code></p>' +
       '</div>' +
@@ -666,6 +746,7 @@
           '<select id="rubro-tipo"' + (esCiudades ? ' disabled' : '') + '>' +
             '<option value="galeria"' + (r.tipo === 'galeria' ? ' selected' : '') + '>Galería de fotos</option>' +
             '<option value="logos"' + (r.tipo === 'logos' ? ' selected' : '') + '>Logos de canales / marcas</option>' +
+            '<option value="secciones"' + (r.tipo === 'secciones' ? ' selected' : '') + '>Títulos internos con fotos</option>' +
             (esCiudades ? '<option value="ciudades" selected>Ciudades y provincias (Vía Pública)</option>' : '') +
           '</select>' +
           '<small>' + (esCiudades ? 'Vía Pública se organiza en ciudades o provincias.' : 'Galería: fotos ampliables. Logos: tarjetas con logo y nombre.') + '</small>' +
@@ -693,6 +774,24 @@
           ? '<div class="city-chips" role="group" aria-label="Ciudades de ' + esc(r.titulo) + '">' + chips + '</div>' +
             (state.selectedCity ? renderEditorCiudad(r, state.selectedCity, r.ciudades.indexOf(state.selectedCity)) : '')
           : '<p class="vacio">Todavía no hay ciudades o provincias. Agregá la primera para empezar.</p>') +
+      '</section>';
+    } else if (esSecciones) {
+      var sectionChips = r.secciones.map(function (s, idx) {
+        var activa = s === state.selectedSection;
+        return '<button type="button" class="city-chip' + (activa ? ' is-active' : '') + '" data-action="seccion-select" data-index="' + idx + '" aria-pressed="' + (activa ? 'true' : 'false') + '">' +
+          '<span class="city-chip-nombre">' + esc(s.nombre || 'Sin nombre') + '</span>' +
+          '<span class="city-chip-count" aria-hidden="true">' + s.imagenes.length + '</span>' +
+        '</button>';
+      }).join('');
+      html += '<section class="panel-card" aria-label="Títulos internos">' +
+        '<div class="panel-card-head">' +
+          '<div><h3>Títulos internos</h3><p>Agregá subtítulos como Canal 13, TN o cualquier canal; cada uno tendrá su propia galería de fotos.</p></div>' +
+          '<button type="button" class="btn-admin btn-admin--add" data-action="seccion-add">' + iconoTexto('mas') + ' Agregar título interno</button>' +
+        '</div>' +
+        (r.secciones.length
+          ? '<div class="city-chips" role="group" aria-label="Títulos internos de ' + esc(r.titulo) + '">' + sectionChips + '</div>' +
+            (state.selectedSection ? renderEditorSeccion(r, state.selectedSection, r.secciones.indexOf(state.selectedSection)) : '')
+          : '<p class="vacio">Todavía no hay títulos internos. Agregá el primero para empezar.</p>') +
       '</section>';
     } else {
       var ctx = {
@@ -949,6 +1048,9 @@
       if (error.rubro.tipo === 'ciudades') {
         state.selectedCity = error.ciudad || state.selectedCity;
       }
+      if (error.rubro.tipo === 'secciones') {
+        state.selectedSection = error.seccion || state.selectedSection;
+      }
       pintarSidebar();
       pintarEditor();
       if (error.rubro.tipo === 'ciudades' && error.ciudad && error.rubro.ciudades.length > 0) {
@@ -1082,6 +1184,7 @@
     if (!r) return;
     state.selectedRubro = r;
     state.selectedCity = r.tipo === 'ciudades' ? (r.ciudades[0] || null) : null;
+    state.selectedSection = r.tipo === 'secciones' ? (r.secciones[0] || null) : null;
     pintarSidebar();
     pintarEditor();
     if (enfocar) {
@@ -1136,6 +1239,7 @@
         tipo: 'galeria',
         imagenes: [],
         ciudades: [],
+        secciones: [],
         _nuevo: true,
       };
       state.data.rubros.push(nuevo);
@@ -1169,11 +1273,13 @@
       if (!window.confirm('¿Eliminar el medio «' + nombreR + '»? Las fotos no se borran del repositorio; solo dejan de mostrarse.')) return;
       (r.imagenes || []).forEach(function (img) { if (img._preview) { try { URL.revokeObjectURL(img._preview); } catch (e) { /* ignorar */ } } });
       r.ciudades.forEach(function (c) { c.imagenes.forEach(function (img) { if (img._preview) { try { URL.revokeObjectURL(img._preview); } catch (e) { /* ignorar */ } } }); });
+      (r.secciones || []).forEach(function (s) { s.imagenes.forEach(function (img) { if (img._preview) { try { URL.revokeObjectURL(img._preview); } catch (e) { /* ignorar */ } } }); });
       var pos = indiceDeRubro(r);
       state.data.rubros.splice(pos, 1);
       var siguiente = state.data.rubros[Math.min(pos, state.data.rubros.length - 1)];
       state.selectedRubro = siguiente;
       state.selectedCity = siguiente && siguiente.tipo === 'ciudades' ? (siguiente.ciudades[0] || null) : null;
+      state.selectedSection = siguiente && siguiente.tipo === 'secciones' ? (siguiente.secciones[0] || null) : null;
       marcarSucio();
       pintarSidebar();
       pintarEditor();
@@ -1225,6 +1331,57 @@
       var cpos = r.ciudades.indexOf(ciudad);
       r.ciudades.splice(cpos, 1);
       state.selectedCity = r.ciudades[Math.min(cpos, r.ciudades.length - 1)] || null;
+      marcarSucio();
+      pintarEditor();
+      return;
+    }
+
+    if (accion === 'seccion-add') {
+      if (!r || r.tipo !== 'secciones') return;
+      if (!Array.isArray(r.secciones)) r.secciones = [];
+      var usadosS = new Set(r.secciones.map(function (s) { return s.slug; }));
+      var nuevaSeccion = {
+        slug: slugUnico('nuevo-titulo', usadosS),
+        nombre: 'Nuevo título',
+        descripcion: '',
+        imagenes: [],
+        _nuevo: true,
+      };
+      r.secciones.push(nuevaSeccion);
+      state.selectedSection = nuevaSeccion;
+      marcarSucio();
+      pintarEditor();
+      enfocar('seccion-nombre');
+      return;
+    }
+    if (accion === 'seccion-select') {
+      if (!r || r.tipo !== 'secciones') return;
+      var ssel = r.secciones[Number(btn.dataset.index)];
+      if (ssel) {
+        state.selectedSection = ssel;
+        pintarEditor();
+      }
+      return;
+    }
+    if (accion === 'seccion-up' || accion === 'seccion-down') {
+      if (!r || r.tipo !== 'secciones' || !state.selectedSection) return;
+      var six = r.secciones.indexOf(state.selectedSection);
+      if (moverEnLista(r.secciones, six, accion === 'seccion-up' ? -1 : 1)) {
+        marcarSucio();
+        pintarEditor();
+        var sectionChip = document.querySelector('.city-chip.is-active');
+        if (sectionChip) sectionChip.focus();
+      }
+      return;
+    }
+    if (accion === 'seccion-delete') {
+      if (!r || r.tipo !== 'secciones' || !state.selectedSection) return;
+      var seccion = state.selectedSection;
+      if (!window.confirm('¿Quitar el título «' + (seccion.nombre || 'sin nombre') + '» de ' + (r.titulo || 'este rubro') + '? Las fotos no se borran del repositorio.')) return;
+      seccion.imagenes.forEach(function (img) { if (img._preview) { try { URL.revokeObjectURL(img._preview); } catch (e) { /* ignorar */ } } });
+      var spos = r.secciones.indexOf(seccion);
+      r.secciones.splice(spos, 1);
+      state.selectedSection = r.secciones[Math.min(spos, r.secciones.length - 1)] || null;
       marcarSucio();
       pintarEditor();
       return;
@@ -1332,6 +1489,30 @@
       marcarSucio();
       return;
     }
+    if (t.id === 'seccion-nombre') {
+      var s = state.selectedSection;
+      if (!s) return;
+      s.nombre = t.value;
+      marcarSucio();
+      var sectionTitle = document.getElementById('seccion-titulo-vivo');
+      if (sectionTitle) sectionTitle.textContent = t.value.trim() || 'Sin nombre';
+      var sectionIdx = r.secciones.indexOf(s);
+      var sectionName = document.querySelector('.city-chip[data-index="' + sectionIdx + '"] .city-chip-nombre');
+      if (sectionName) sectionName.textContent = t.value.trim() || 'Sin nombre';
+      if (s._nuevo) {
+        var usadosS = new Set(r.secciones.filter(function (x) { return x !== s; }).map(function (x) { return x.slug; }));
+        s.slug = slugUnico(t.value || 'nuevo-titulo', usadosS);
+        var codeS = document.querySelector('[data-slug-seccion]');
+        if (codeS) codeS.textContent = 'medios.html#' + r.slug + '-' + s.slug;
+      }
+      return;
+    }
+    if (t.id === 'seccion-descripcion') {
+      if (!state.selectedSection) return;
+      state.selectedSection.descripcion = t.value;
+      marcarSucio();
+      return;
+    }
     if (t.dataset.imgField) {
       var ctx = contenedorActivo();
       if (!ctx) return;
@@ -1354,6 +1535,9 @@
       if (TIPOS_GALERIA.indexOf(t.value) === -1) return;
       if (r.tipo !== t.value) {
         r.tipo = t.value;
+        if (!Array.isArray(r.secciones)) r.secciones = [];
+        if (r.tipo === 'secciones' && r.secciones.length === 0) r.secciones = [{ slug: 'nueva-seccion', nombre: 'Nueva sección', descripcion: '', imagenes: [] }];
+        state.selectedSection = r.tipo === 'secciones' ? r.secciones[0] : null;
         marcarSucio();
         pintarEditor();
       }

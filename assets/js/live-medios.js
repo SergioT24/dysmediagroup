@@ -59,6 +59,31 @@
         (medium.descripcion ? '<p>' + esc(medium.descripcion) + '</p>' : '') +
         '<div class="subtabs" role="tablist" aria-label="Ciudades de ' + esc(medium.titulo) + '">' +
         tabs + '</div>\n' + panels + '</div>';
+    } else if (medium.tipo === 'secciones') {
+      var sections = medium.secciones || [];
+      var sectionTabs = sections.map(function (section, sectionIndex) {
+        var id = medium.slug + '-' + section.slug;
+        return '            <button type="button" class="subtab" role="tab" id="tab-' + id +
+          '" aria-controls="panel-' + id + '" aria-selected="' + (sectionIndex === 0) +
+          '" tabindex="' + (sectionIndex === 0 ? 0 : -1) + '">' + esc(section.nombre) + '</button>';
+      }).join('\n');
+      var sectionPanels = sections.map(function (section, sectionIndex) {
+        var id = medium.slug + '-' + section.slug;
+        var proposal = encodeURIComponent(medium.titulo + ' - ' + section.nombre);
+        return '          <div class="subtabpanel" role="tabpanel" id="panel-' + id +
+          '" aria-labelledby="tab-' + id + '"' + (sectionIndex === 0 ? '' : ' hidden') + '>' +
+          '<h3>' + esc(section.nombre) + '</h3>' +
+          (section.descripcion ? '<p>' + esc(section.descripcion) + '</p>' : '') +
+          '<div class="galeria">\n' + mediaButtons(section.imagenes) + '\n          </div>' +
+          '<a class="btn btn-primary" href="contacto.html?medio=' + proposal +
+          '">Solicitar propuesta</a></div>';
+      }).join('\n');
+      panel = '        <div class="tabpanel" role="tabpanel" id="' + mediumId +
+        '" aria-labelledby="' + tabId + '"' + (index === 0 ? '' : ' hidden') + '>' +
+        '<h2>' + esc(medium.titulo) + '</h2>' +
+        (medium.descripcion ? '<p>' + esc(medium.descripcion) + '</p>' : '') +
+        '<div class="subtabs" role="tablist" aria-label="Títulos internos de ' + esc(medium.titulo) + '">' +
+        sectionTabs + '</div>\n' + sectionPanels + '</div>';
     } else {
       var galleryClass = medium.tipo === 'logos' ? 'logos-medios' : 'galeria';
       var items = (medium.imagenes || []).map(function (image) {
