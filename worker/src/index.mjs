@@ -527,6 +527,14 @@ async function handleSave(request, env, cfg) {
   return { sha: res.content.sha, deployTriggered: true, live: true };
 }
 
+async function handleVisit(env) {
+  if (!env.VISIT_COUNTS) throw new HttpError(500, 'El contador de visitas no está configurado.');
+  const actual = Number.parseInt(await env.VISIT_COUNTS.get('total') || '0', 10);
+  const total = (Number.isFinite(actual) ? actual : 0) + 1;
+  await env.VISIT_COUNTS.put('total', String(total));
+  return { total };
+}
+
 async function manejar(request, env) {
   const cors = corsPermitido(request, env);
   const origin = request.headers.get('Origin');
@@ -589,6 +597,10 @@ async function manejar(request, env) {
 
     if (ruta === '/api/health' && request.method === 'GET') {
       return json({ ok: true, service: 'dys-medios-gestion' }, 200, cors);
+    }
+
+    if (ruta === '/api/visit' && request.method === 'POST') {
+      return json(await handleVisit(env), 200, cors);
     }
 
     if (ruta === '/api/login') {

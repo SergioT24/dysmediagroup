@@ -1878,6 +1878,13 @@ section {
   margin: 0;
 }
 
+.visit-counter {
+  min-width: 7.5rem;
+  text-align: right;
+  color: #8ea4b8;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Formulario de contacto ---------- */
 
 #formulario-consulta {

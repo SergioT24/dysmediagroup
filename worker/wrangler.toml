@@ -10,3 +10,7 @@ GITHUB_REPO = "SergioT24/dysmediagroup"
 GITHUB_BRANCH = "main"
 WORKFLOW_FILE = "deploy-pages.yml"
 ALLOWED_ORIGINS = "https://sergiot24.github.io,https://dys-medios-gestion.dysmediagroupedition.workers.dev,http://127.0.0.1:8765,http://localhost:8765"
+
+[[kv_namespaces]]
+binding = "VISIT_COUNTS"
+id = "03d5a349655548388b6b39581e3422c1"
