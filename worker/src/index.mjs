@@ -554,7 +554,7 @@ async function manejar(request, env) {
       const cfg = configuracion(env);
       let repoRuta = ruta;
       if (ruta === '/' || ruta === '/gestion' || ruta === '/gestion/') repoRuta = '/gestion/index.html';
-      const rawUrl = `https://raw.githubusercontent.com/${cfg.repo}/${encodeURIComponent(cfg.branch)}${repoRuta}`;
+      const rawUrl = `https://raw.githubusercontent.com/${cfg.repo}/${encodeURIComponent(cfg.branch)}${repoRuta}?cb=${Date.now()}`;
       const resp = await fetch(rawUrl, { cache: 'no-store' });
       if (!resp.ok) throw new HttpError(404, 'Archivo no encontrado.');
       const headers = new Headers({
@@ -569,6 +569,16 @@ async function manejar(request, env) {
       else if (ruta.endsWith('.png')) headers.set('content-type', 'image/png');
       else if (ruta.endsWith('.jpg') || ruta.endsWith('.jpeg')) headers.set('content-type', 'image/jpeg');
       else if (ruta.endsWith('.svg')) headers.set('content-type', 'image/svg+xml');
+      if (ruta === '/medios.html') {
+        const html = await resp.text();
+        const htmlConLive = html.includes('assets/js/live-medios.js')
+          ? html
+          : html.replace(
+              '</html>',
+              '  <script src="assets/js/live-medios.js"></script>\n</html>'
+            );
+        return new Response(htmlConLive, { status: 200, headers });
+      }
       return new Response(resp.body, { status: 200, headers });
     }
 
