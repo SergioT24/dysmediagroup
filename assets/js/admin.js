@@ -1034,7 +1034,7 @@
         } else {
           toast(state.modo === 'demo'
             ? 'Publicación simulada: en el modo demo no se modifica el sitio.'
-            : 'Cambios publicados. GitHub Pages puede tardar hasta un minuto en mostrarlos.', 'success', 6000);
+            : 'Cambios publicados en vivo. El sitio puede tardar unos segundos en actualizarlos.', 'success', 6000);
         }
         pintarSidebar();
         pintarEditor();

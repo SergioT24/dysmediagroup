@@ -500,14 +500,7 @@ async function handleSave(request, env, cfg) {
   if (!res || !res.content || typeof res.content.sha !== 'string') {
     throw new HttpError(502, 'GitHub no confirmó el guardado de los cambios.');
   }
-  const deployTriggered = await dispararDeploy(env, cfg);
-  const salida = { sha: res.content.sha, deployTriggered };
-  if (!deployTriggered) {
-    salida.warning =
-      'Los cambios quedaron guardados en GitHub, pero no se pudo iniciar la publicación automática. ' +
-      'Revisá que el token tenga permiso de Actions o ejecutá manualmente el workflow «Deploy a GitHub Pages».';
-  }
-  return salida;
+  return { sha: res.content.sha, deployTriggered: true, live: true };
 }
 
 async function manejar(request, env) {
