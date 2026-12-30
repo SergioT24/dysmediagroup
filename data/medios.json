@@ -192,6 +192,55 @@
               "src": "assets/img/medios/sextuple.jpeg",
               "alt": "Cartel chupete",
               "epigrafe": "Sextuple"
+            },
+            {
+              "src": "assets/img/medios/via-publica-cordoba-elementos-dooh-adc686.webp",
+              "alt": "Pantallas LED",
+              "epigrafe": "Pantallas LED",
+              "ancho": 1026,
+              "alto": 753
+            },
+            {
+              "src": "assets/img/medios/via-publica-cordoba-elementos-ooh-3f339a.webp",
+              "alt": "Carteles",
+              "epigrafe": "Carteles",
+              "ancho": 1080,
+              "alto": 756
+            },
+            {
+              "src": "assets/img/medios/via-publica-cordoba-elementos-ooh2-e3fb19.webp",
+              "alt": "Carteleras y séxtuples",
+              "epigrafe": "Carteleras y séxtuples",
+              "ancho": 1080,
+              "alto": 754
+            },
+            {
+              "src": "assets/img/medios/via-publica-cordoba-elementos-ooh3-e0bef0.webp",
+              "alt": "Super e hiper séxtuples",
+              "epigrafe": "Super e hiper séxtuples",
+              "ancho": 1080,
+              "alto": 760
+            },
+            {
+              "src": "assets/img/medios/via-publica-cordoba-elementos-ooh4-b721cd.webp",
+              "alt": "Gigantografías y doble Gigas",
+              "epigrafe": "Gigantografías y doble Gigas",
+              "ancho": 1080,
+              "alto": 756
+            },
+            {
+              "src": "assets/img/medios/via-publica-cordoba-elementos-ooh5-4bcf3a.webp",
+              "alt": "4x4",
+              "epigrafe": "4x4",
+              "ancho": 1080,
+              "alto": 750
+            },
+            {
+              "src": "assets/img/medios/via-publica-cordoba-elementos-ooh6-7c3911.webp",
+              "alt": "Carteles",
+              "epigrafe": "Carteles",
+              "ancho": 1080,
+              "alto": 758
             }
           ]
         },
