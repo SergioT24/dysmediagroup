@@ -529,6 +529,30 @@ async function manejar(request, env) {
   const ruta = url.pathname.replace(/\/+$/, '') || '/';
 
   try {
+    if (ruta === '/' || ruta === '/gestion' || ruta === '/gestion/' ||
+        ruta.startsWith('/assets/') || ruta === '/data/medios.json') {
+      if (request.method !== 'GET') throw new HttpError(405, 'Método no permitido.');
+      const cfg = configuracion(env);
+      let repoRuta = ruta;
+      if (ruta === '/' || ruta === '/gestion' || ruta === '/gestion/') repoRuta = '/gestion/index.html';
+      const rawUrl = `https://raw.githubusercontent.com/${cfg.repo}/${encodeURIComponent(cfg.branch)}${repoRuta}`;
+      const resp = await fetch(rawUrl, { cache: 'no-store' });
+      if (!resp.ok) throw new HttpError(404, 'Archivo no encontrado.');
+      const headers = new Headers({
+        'cache-control': 'no-store',
+        'x-content-type-options': 'nosniff',
+      });
+      if (ruta.endsWith('.html') || ruta === '/' || ruta === '/gestion') headers.set('content-type', 'text/html; charset=utf-8');
+      else if (ruta.endsWith('.js')) headers.set('content-type', 'application/javascript; charset=utf-8');
+      else if (ruta.endsWith('.css')) headers.set('content-type', 'text/css; charset=utf-8');
+      else if (ruta.endsWith('.json')) headers.set('content-type', 'application/json; charset=utf-8');
+      else if (ruta.endsWith('.webp')) headers.set('content-type', 'image/webp');
+      else if (ruta.endsWith('.png')) headers.set('content-type', 'image/png');
+      else if (ruta.endsWith('.jpg') || ruta.endsWith('.jpeg')) headers.set('content-type', 'image/jpeg');
+      else if (ruta.endsWith('.svg')) headers.set('content-type', 'image/svg+xml');
+      return new Response(resp.body, { status: 200, headers });
+    }
+
     if (ruta === '/api/health' && request.method === 'GET') {
       return json({ ok: true, service: 'dys-medios-gestion' }, 200, cors);
     }
