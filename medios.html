@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Medios | D&amp;S Mediagroup</title>
   <meta name="description"
-    content="Medios publicitarios de D&amp;S Mediagroup: TV, vía pública en CABA, Vicente López, La Plata, Pilar, San Isidro, Rosario, Córdoba y Mendoza, colectivos, trenes, cines, aeropuertos, radio." />
+    content="Medios publicitarios de D&amp;S Mediagroup: TV, radio, vía pública en CABA, Vicente López, La Plata, Pilar, San Isidro, Rosario, Córdoba y Mendoza, colectivos, trenes, cines, aeropuertos." />
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
@@ -56,6 +56,10 @@
             aria-selected="true" tabindex="0">
             TV
           </button>
+          <button type="button" class="tab" role="tab" id="tab-radio" aria-controls="panel-radio"
+            aria-selected="false" tabindex="-1">
+            Radio
+          </button>
           <button type="button" class="tab" role="tab" id="tab-via-publica" aria-controls="panel-via-publica"
             aria-selected="false" tabindex="-1">
             Vía Pública
@@ -76,10 +80,6 @@
             aria-selected="false" tabindex="-1">
             Aeropuertos
           </button>
-          <button type="button" class="tab" role="tab" id="tab-radio" aria-controls="panel-radio"
-            aria-selected="false" tabindex="-1">
-            Radio
-          </button>
         </div>
 
         <!-- Paneles de cada rubro (se generan desde data/medios.json) -->
@@ -97,6 +97,38 @@
             </figure>
           </div>
           <a class="btn btn-primary" href="contacto.html?medio=TV">Solicitar propuesta</a>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-radio" aria-labelledby="tab-radio" hidden>
+          <h2>Radio</h2>
+          <p>Publicidad en Radio: Urbana Play</p>
+          <div class="galeria">
+            <button type="button" class="foto" data-src="assets/img/medios/radio-urbana-play-bac419.webp" data-caption="Urbana play">
+              <img src="assets/img/medios/radio-urbana-play-bac419.webp" alt="Urbana play" width="1200" height="675" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="foto" data-src="assets/img/medios/radio-de-aca-en-mas-896efa.webp" data-caption="De acá en más">
+              <img src="assets/img/medios/radio-de-aca-en-mas-896efa.webp" alt="De acá en más" width="946" height="996" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="foto" data-src="assets/img/medios/radio-musica-es-todo-0971b4.webp" data-caption="Música es todo">
+              <img src="assets/img/medios/radio-musica-es-todo-0971b4.webp" alt="Música es todo" width="972" height="993" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="foto" data-src="assets/img/medios/radio-olvidate-de-todo-945720.webp" data-caption="Olvidate de todo">
+              <img src="assets/img/medios/radio-olvidate-de-todo-945720.webp" alt="Olvidate de todo" width="970" height="990" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="foto" data-src="assets/img/medios/radio-perros-de-la-calle-79e2f0.webp" data-caption="Perros de la calle">
+              <img src="assets/img/medios/radio-perros-de-la-calle-79e2f0.webp" alt="Perros de la calle" width="971" height="982" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="foto" data-src="assets/img/medios/radio-punto-caramelo-dc197b.webp" data-caption="Punto Caramelo">
+              <img src="assets/img/medios/radio-punto-caramelo-dc197b.webp" alt="Punto Caramelo" width="972" height="1049" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="foto" data-src="assets/img/medios/radio-todo-pasa-4e5e3e.webp" data-caption="Todo pasa">
+              <img src="assets/img/medios/radio-todo-pasa-4e5e3e.webp" alt="Todo pasa" width="973" height="992" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="foto" data-src="assets/img/medios/radio-vuelta-y-media-092f86.webp" data-caption="Vuelta y media">
+              <img src="assets/img/medios/radio-vuelta-y-media-092f86.webp" alt="Vuelta y media" width="973" height="983" loading="lazy" decoding="async" />
+            </button>
+          </div>
+          <a class="btn btn-primary" href="contacto.html?medio=Radio">Solicitar propuesta</a>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="panel-via-publica" aria-labelledby="tab-via-publica" hidden>
@@ -280,6 +312,42 @@
               <button type="button" class="foto" data-src="assets/img/medios/refugio-2.webp" data-caption="Refugio de colectivos">
                 <img src="assets/img/medios/refugio-2.webp" alt="CPM" loading="lazy" decoding="async" />
               </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-dooh1-943f0b.webp" data-caption="Pantallas LED">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-dooh1-943f0b.webp" alt="Pantallas LED" width="994" height="667" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-dooh2-2428a1.webp" data-caption="Tótem y Mupi LED">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-dooh2-2428a1.webp" alt="Tótem y Mupi LED" width="994" height="688" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh-344a7f.webp" data-caption="Carteles">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh-344a7f.webp" alt="Carteles" width="994" height="673" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh2-9ae45f.webp" data-caption="Carteles, séxtuples y gigantografías">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh2-9ae45f.webp" alt="Carteles, séxtuples y gigantografías" width="720" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh3-19582b.webp" data-caption="Carteles y séxtuples">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh3-19582b.webp" alt="Carteles y séxtuples" width="994" height="683" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh4-f29d1e.webp" data-caption="Super e hiper séxtuples">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh4-f29d1e.webp" alt="Super e hiper séxtuples" width="720" height="1600" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh5-47d2e0.webp" data-caption="Super e hiper séxtuples">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh5-47d2e0.webp" alt="Super e hiper séxtuples" width="994" height="679" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh6-6537bc.webp" data-caption="Gigantografías y doble Gigas">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh6-6537bc.webp" alt="Gigantografías y doble Gigas" width="969" height="592" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh7-b56ef6.webp" data-caption="4x4">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh7-b56ef6.webp" alt="4x4" width="992" height="681" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh8-d02467.webp" data-caption="Carteles">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh8-d02467.webp" alt="Carteles" width="992" height="682" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh9-5d997a.webp" data-caption="PPL y refugios">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh9-5d997a.webp" alt="PPL y refugios" width="994" height="689" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/via-publica-mendoza-elementos-ooh10-adf677.webp" data-caption="Pantallas LED">
+                <img src="assets/img/medios/via-publica-mendoza-elementos-ooh10-adf677.webp" alt="Pantallas LED" width="994" height="677" loading="lazy" decoding="async" />
+              </button>
             </div>
             <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Mendoza">Solicitar propuesta</a>
           </div>
@@ -351,12 +419,6 @@
             </button>
           </div>
           <a class="btn btn-primary" href="contacto.html?medio=Aeropuertos">Solicitar propuesta</a>
-        </div>
-
-        <div class="tabpanel" role="tabpanel" id="panel-radio" aria-labelledby="tab-radio" hidden>
-          <h2>Radio</h2>
-          <p>Publicidad en Radio: URBANA PLAY</p>
-          <a class="btn btn-primary" href="contacto.html?medio=Radio">Solicitar propuesta</a>
         </div>
       </div>
     </section>
