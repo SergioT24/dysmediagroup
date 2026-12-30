@@ -472,6 +472,7 @@ ${paneles}
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/medios.js"></script>
+  <script src="assets/js/live-medios.js"></script>
 </body>
 
 </html>
