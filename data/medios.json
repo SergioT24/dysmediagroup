@@ -83,7 +83,15 @@
           "slug": "tn",
           "nombre": "TN",
           "descripcion": "",
-          "imagenes": []
+          "imagenes": [
+            {
+              "src": "assets/img/medios/tv-tn-tn-logo-transparente-21b633.webp",
+              "alt": "Tn logo transparente",
+              "epigrafe": "Tn logo transparente",
+              "ancho": 445,
+              "alto": 222
+            }
+          ]
         }
       ]
     },
