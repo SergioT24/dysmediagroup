@@ -59,7 +59,7 @@ El modo demo solo existe en `localhost` / `127.0.0.1`.
 | Sección | Qué se puede hacer |
 | --- | --- |
 | Cualquier medio | Cambiar título, descripción y tipo (galería o logos). Reordenar medios. Eliminar un medio (dejando al menos uno). Agregar un medio nuevo. |
-| Medio con títulos internos | Elegir «Títulos internos con fotos» para crear secciones como Canal 13, TN o cada estación. Cada título tiene su descripción, fotos y enlace propio. |
+| Cabeceras internas | Desde cualquier medio, tocar «Agregar cabecera» para crear subtítulos como Canal 13, TN, una emisora o una estación. Cada cabecera tiene descripción, fotos y enlace propio. |
 | Fotos / logos | Agregar, reemplazar, reordenar, eliminar. Editar epígrafe y texto alternativo. |
 | Vía Pública | Agregar ciudades o provincias, cambiar nombre y descripción, reordenar, quitar y editar sus fotos. |
 

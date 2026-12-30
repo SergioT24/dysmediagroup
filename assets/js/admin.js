@@ -794,6 +794,16 @@
           : '<p class="vacio">Todavía no hay títulos internos. Agregá el primero para empezar.</p>') +
       '</section>';
     } else {
+      var seccionesExistentes = Array.isArray(r.secciones) ? r.secciones : [];
+      html += '<section class="panel-card" aria-label="Cabeceras internas">' +
+        '<div class="panel-card-head">' +
+          '<div><h3>Cabeceras internas</h3><p>Agregá subtítulos como canales, emisoras, marcas o estaciones. Cada cabecera tendrá su propia galería.</p></div>' +
+          '<button type="button" class="btn-admin btn-admin--add" data-action="seccion-add">' + iconoTexto('mas') + ' Agregar cabecera</button>' +
+        '</div>' +
+        (seccionesExistentes.length
+          ? '<p>Cabeceras cargadas: ' + seccionesExistentes.map(function (s) { return esc(s.nombre || 'Sin nombre'); }).join(', ') + '</p>'
+          : '<p class="vacio">Este medio todavía no tiene cabeceras internas.</p>') +
+      '</section>';
       var ctx = {
         tipo: r.tipo === 'logos' ? 'logos' : 'galeria', rubro: r, ciudad: null, imagenes: r.imagenes,
         slugBase: r.slug, fallbackAlt: r.titulo || 'este medio',
@@ -1337,8 +1347,20 @@
     }
 
     if (accion === 'seccion-add') {
-      if (!r || r.tipo !== 'secciones') return;
+      if (!r) return;
       if (!Array.isArray(r.secciones)) r.secciones = [];
+      if (r.tipo !== 'secciones') {
+        if (r.imagenes && r.imagenes.length) {
+          r.secciones.push({
+            slug: 'general',
+            nombre: 'General',
+            descripcion: '',
+            imagenes: r.imagenes.map(function (img) { return clonar(img); }),
+          });
+        }
+        r.tipo = 'secciones';
+        r.imagenes = [];
+      }
       var usadosS = new Set(r.secciones.map(function (s) { return s.slug; }));
       var nuevaSeccion = {
         slug: slugUnico('nuevo-titulo', usadosS),
