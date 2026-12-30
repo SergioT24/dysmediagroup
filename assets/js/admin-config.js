@@ -4,6 +4,6 @@
 //
 // Dejar vacío mientras se usa el modo demo local (solo en localhost).
 window.DYS_ADMIN_CONFIG = {
-  googleClientId: '',
-  workerUrl: '',
+  googleClientId: '541953160395-r4p63qmat0sku0utm2pp1ppjnohu83f5.apps.googleusercontent.com',
+  workerUrl: 'https://dys-medios-gestion.dysmediagroupedition.workers.dev',
 };
