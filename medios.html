@@ -86,17 +86,57 @@
         <div class="tabpanel" role="tabpanel" id="panel-tv" aria-labelledby="tab-tv">
           <h2>TV</h2>
           <p>Publicidad en televisión: canales de aire y cable.</p>
-          <div class="logos-medios">
-            <figure class="logo-medio">
-              <img src="assets/img/medios/logo-canal-13.png" alt="Canal 13" width="479" height="480" loading="lazy" decoding="async" />
-              <figcaption>Canal 13</figcaption>
-            </figure>
-            <figure class="logo-medio">
-              <img src="assets/img/medios/logo-tn.png" alt="TN" width="445" height="222" loading="lazy" decoding="async" />
-              <figcaption>TN</figcaption>
-            </figure>
+          <div class="subtabs" role="tablist" aria-label="Títulos internos de TV">
+            <button type="button" class="subtab" role="tab" id="tab-tv-canal-13" aria-controls="panel-tv-canal-13" aria-selected="true" tabindex="0">
+              Canal 13
+            </button>
+            <button type="button" class="subtab" role="tab" id="tab-tv-tn" aria-controls="panel-tv-tn" aria-selected="false" tabindex="-1">
+              TN
+            </button>
           </div>
-          <a class="btn btn-primary" href="contacto.html?medio=TV">Solicitar propuesta</a>
+          <div class="subtabpanel" role="tabpanel" id="panel-tv-canal-13" aria-labelledby="tab-tv-canal-13">
+            <h3>Canal 13</h3>
+            <p>Programas de Canal 13</p>
+            <div class="galeria">
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-trece-canal-13-logo-db6aad.webp" data-caption="Canal 13">
+                <img src="assets/img/medios/tv-canal-trece-canal-13-logo-db6aad.webp" alt="Canal 13" width="1051" height="1152" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-a-la-barbarossa-a73044.webp" data-caption="A la Barbarossa">
+                <img src="assets/img/medios/tv-canal-13-a-la-barbarossa-a73044.webp" alt="A la Barbarossa" width="973" height="816" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-arriba-america-dbdd19.webp" data-caption="Arriba América">
+                <img src="assets/img/medios/tv-canal-13-arriba-america-dbdd19.webp" alt="Arriba América" width="963" height="892" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-corta-por-lozano-aed669.webp" data-caption="Cortá por Lozano">
+                <img src="assets/img/medios/tv-canal-13-corta-por-lozano-aed669.webp" alt="Cortá por Lozano" width="964" height="812" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-cuestion-de-peso-0ddf80.webp" data-caption="Cuestión de Peso">
+                <img src="assets/img/medios/tv-canal-13-cuestion-de-peso-0ddf80.webp" alt="Cuestión de Peso" width="1024" height="1027" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-la-cocina-rebelde-c35e97.webp" data-caption="La Cocina Rebelde">
+                <img src="assets/img/medios/tv-canal-13-la-cocina-rebelde-c35e97.webp" alt="La Cocina Rebelde" width="923" height="899" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-nuevo-programa-de-adrian-pallares-2c005f.webp" data-caption="Nuevo Programa de Adrián Pallares">
+                <img src="assets/img/medios/tv-canal-13-nuevo-programa-de-adrian-pallares-2c005f.webp" alt="Nuevo Programa de Adrián Pallares" width="972" height="900" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-ph-podemos-hablar-660b8a.webp" data-caption="PH - Podemos Hablar">
+                <img src="assets/img/medios/tv-canal-13-ph-podemos-hablar-660b8a.webp" alt="PH - Podemos Hablar" width="974" height="913" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="foto" data-src="assets/img/medios/tv-canal-13-polemica-en-el-bar-52b889.webp" data-caption="Polemica en el Bar">
+                <img src="assets/img/medios/tv-canal-13-polemica-en-el-bar-52b889.webp" alt="Polemica en el Bar" width="970" height="888" loading="lazy" decoding="async" />
+              </button>
+            </div>
+            <a class="btn btn-primary" href="contacto.html?medio=TV%20-%20Canal%2013">Solicitar propuesta</a>
+          </div>
+          <div class="subtabpanel" role="tabpanel" id="panel-tv-tn" aria-labelledby="tab-tv-tn" hidden>
+            <h3>TN</h3>
+            <div class="galeria">
+              <button type="button" class="foto" data-src="assets/img/medios/tv-tn-tn-logo-transparente-21b633.webp" data-caption="Tn">
+                <img src="assets/img/medios/tv-tn-tn-logo-transparente-21b633.webp" alt="Tn" width="445" height="222" loading="lazy" decoding="async" />
+              </button>
+            </div>
+            <a class="btn btn-primary" href="contacto.html?medio=TV%20-%20TN">Solicitar propuesta</a>
+          </div>
         </div>
 
         <div class="tabpanel" role="tabpanel" id="panel-radio" aria-labelledby="tab-radio" hidden>
