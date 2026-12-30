@@ -11,28 +11,43 @@ Versión inicial: estructura de carpetas y páginas base. Los datos de contacto,
 ```text
 .
 ├── index.html                 # Inicio
-├── medios.html                # Medios publicitarios
+├── medios.html                # Medios publicitarios (generado desde data/medios.json)
 ├── nosotros.html              # La agencia y sus titulares
-├── contacto.html              # Contacto
+├── contacto.html              # Contacto (opciones de medios generadas por build.mjs)
+├── data/
+│   └── medios.json            # Datos editables de medios, ciudades e imágenes
+├── scripts/
+│   └── build.mjs              # Regenera medios.html y las opciones de contacto.html
+├── gestion/                   # Panel oculto de gestión de Medios (no enlazado en el menú)
+├── worker/                    # Cloudflare Worker del panel (login Google + publicación)
 ├── assets/
 │   ├── css/styles.css         # Estilos compartidos
+│   ├── css/admin.css          # Estilos del panel de gestión
 │   ├── js/main.js             # Menú móvil y año del footer
 │   ├── js/formulario.js       # Links de contacto según dispositivo
-│   └── js/medios.js           # Pestañas por rubro
+│   ├── js/medios.js           # Pestañas por rubro y enlaces directos por hash
+│   ├── js/admin.js            # Editor de medios (conversión a WebP incluida)
+│   ├── js/admin-config.js     # Client ID de Google y URL del Worker
 │   └── img/
 │       ├── logo-ds.png        # logo HD (extraído del material de Canva)
 │       ├── favicon.png
-│       └── medios/            # 25 fotos WebP de los 10 rubros (ver docs/creditos.md)
+│       └── medios/            # Fotos y logos de los rubros (ver docs/creditos.md)
 ├── docs/
 │   ├── investigacion.md       # Datos relevados en internet
+│   ├── panel-medios.md        # Guía del panel de gestión y su activación
 │   └── pendientes.md          # Checklist antes de publicar
 └── .github/workflows/
-    └── deploy-pages.yml       # Publicación automática en GitHub Pages
+    └── deploy-pages.yml       # Build + publicación automática en GitHub Pages
 ```
 
 ## Cómo verlo en local
 
-No requiere instalación ni build. Abrí `index.html` en el navegador, o usá la extensión *Live Server* en VS Code.
+No requiere instalación para ver el sitio: abrí `index.html` en el navegador, o usá la extensión *Live Server* en VS Code (o `python .vscode\preview-server.py --ensure` y entrá a `http://127.0.0.1:8765/`).
+
+Para editar medios:
+
+- **Panel de gestión (modo demo local):** `http://127.0.0.1:8765/gestion/` (ver [`docs/panel-medios.md`](docs/panel-medios.md)).
+- **A mano:** editá `data/medios.json` y ejecutá `node scripts/build.mjs` para regenerar `medios.html` y la lista de medios de `contacto.html`. El workflow de Pages también lo hace al publicar.
 
 ## Cómo publicarlo
 

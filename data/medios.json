@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "rubros": [
+    {
+      "slug": "tv",
+      "titulo": "TV",
+      "descripcion": "Publicidad en televisión: canales de aire y cable.",
+      "tipo": "logos",
+      "imagenes": [
+        {
+          "src": "assets/img/medios/logo-canal-13.png",
+          "alt": "Canal 13",
+          "epigrafe": "Canal 13",
+          "ancho": 479,
+          "alto": 480
+        },
+        {
+          "src": "assets/img/medios/logo-tn.png",
+          "alt": "TN",
+          "epigrafe": "TN",
+          "ancho": 445,
+          "alto": 222
+        }
+      ],
+      "ciudades": []
+    },
+    {
+      "slug": "via-publica",
+      "titulo": "Vía Pública",
+      "descripcion": "Elegí una ciudad para ver las ubicaciones y soportes disponibles.",
+      "tipo": "ciudades",
+      "imagenes": [],
+      "ciudades": [
+        {
+          "slug": "caba",
+          "nombre": "CABA",
+          "descripcion": "Ubicaciones y soportes de vía pública en CABA.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/chupete-puerto-madero.webp",
+              "alt": "Chupete publicitario en Puerto Madero",
+              "epigrafe": "Chupete - Puerto Madero"
+            },
+            {
+              "src": "assets/img/medios/kiosco-flores-diarios-revistas-digital.webp",
+              "alt": "Kiosco con pantalla digital",
+              "epigrafe": "Kiosco de flores/revista/diarios digital"
+            },
+            {
+              "src": "assets/img/medios/totem-digital.webp",
+              "alt": "Totem digital",
+              "epigrafe": "Totem digital"
+            },
+            {
+              "src": "assets/img/medios/superpantalla-digital-microcentro.webp",
+              "alt": "Super pantalla digital",
+              "epigrafe": "Superpantalla digital en microcentro"
+            },
+            {
+              "src": "assets/img/medios/espectaculares.webp",
+              "alt": "Aviso de gran porte",
+              "epigrafe": "Aviso de gran porte"
+            },
+            {
+              "src": "assets/img/medios/formatos-especiales.webp",
+              "alt": "Pantallas con formatos especiales",
+              "epigrafe": "Pantallas con formatos especiales"
+            },
+            {
+              "src": "assets/img/medios/grandes-formatos-columnas.webp",
+              "alt": "Pantallas con formatos especiales",
+              "epigrafe": "Pantallas con formatos especiales"
+            },
+            {
+              "src": "assets/img/medios/kiosco-flores-diarios-revistas.webp",
+              "alt": "Kioscos de diarios",
+              "epigrafe": "Kioscos de flores/diarios/revistas"
+            },
+            {
+              "src": "assets/img/medios/refugio-de-colectivos.webp",
+              "alt": "Refugio de colectivos",
+              "epigrafe": "Refugio de colectivos"
+            },
+            {
+              "src": "assets/img/medios/totem.webp",
+              "alt": "Totem",
+              "epigrafe": "Totem"
+            }
+          ]
+        },
+        {
+          "slug": "vicente-lopez",
+          "nombre": "Vicente López",
+          "descripcion": "Ubicaciones y soportes de vía pública en Vicente López.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/totem-vl.webp",
+              "alt": "Tótem publicitario en Vicente López",
+              "epigrafe": "Tótem"
+            },
+            {
+              "src": "assets/img/medios/refugio-vl.webp",
+              "alt": "Refugio con publicidad en Vicente López",
+              "epigrafe": "Refugio"
+            }
+          ]
+        },
+        {
+          "slug": "la-plata",
+          "nombre": "La Plata",
+          "descripcion": "Ubicaciones y soportes de vía pública en La Plata.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/refugio-lp.webp",
+              "alt": "Refugio de colectivos con publicidad en La Plata",
+              "epigrafe": "Refugio de colectivos"
+            }
+          ]
+        },
+        {
+          "slug": "pilar",
+          "nombre": "Pilar",
+          "descripcion": "Ubicaciones y soportes de vía pública en Pilar.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/transluminados.webp",
+              "alt": "Transluminado con publicidad en la vía pública de Pilar",
+              "epigrafe": "Transluminados"
+            }
+          ]
+        },
+        {
+          "slug": "san-isidro",
+          "nombre": "San Isidro",
+          "descripcion": "Ubicaciones y soportes de vía pública en San Isidro.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/totem-2-si.webp",
+              "alt": "Tótem publicitario en San Isidro",
+              "epigrafe": "Tótem"
+            },
+            {
+              "src": "assets/img/medios/totem-digital-si.webp",
+              "alt": "Tótem digital en San Isidro",
+              "epigrafe": "Tótem digital"
+            },
+            {
+              "src": "assets/img/medios/portico-digital-si.webp",
+              "alt": "Pórtico digital en San Isidro",
+              "epigrafe": "Pórtico digital"
+            },
+            {
+              "src": "assets/img/medios/refugio-si.webp",
+              "alt": "Refugio con publicidad en San Isidro",
+              "epigrafe": "Refugio"
+            },
+            {
+              "src": "assets/img/medios/grandes-formatos-porticos.webp",
+              "alt": "Pantallas con formatos especiales",
+              "epigrafe": "Pantallas con formatos especiales"
+            },
+            {
+              "src": "assets/img/medios/totem-si.webp",
+              "alt": "Tótem publicitario en San Isidro",
+              "epigrafe": "Tótem"
+            }
+          ]
+        },
+        {
+          "slug": "rosario",
+          "nombre": "Rosario",
+          "descripcion": "Ubicaciones y soportes de vía pública en Rosario.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/refugio-r.webp",
+              "alt": "Refugio de colectivos con publicidad en Rosario",
+              "epigrafe": "Refugio de colectivos"
+            },
+            {
+              "src": "assets/img/medios/totem-r.webp",
+              "alt": "Tótem publicitario en Rosario",
+              "epigrafe": "Tótem"
+            }
+          ]
+        },
+        {
+          "slug": "cordoba",
+          "nombre": "Córdoba",
+          "descripcion": "Ubicaciones y soportes de vía pública en Córdoba.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/sextuple.jpeg",
+              "alt": "Cartel chupete",
+              "epigrafe": "Sextuple"
+            }
+          ]
+        },
+        {
+          "slug": "mendoza",
+          "nombre": "Mendoza",
+          "descripcion": "Ubicaciones y soportes de vía pública en Mendoza.",
+          "imagenes": [
+            {
+              "src": "assets/img/medios/chupete.webp",
+              "alt": "Cartel chupete",
+              "epigrafe": "Chupete"
+            },
+            {
+              "src": "assets/img/medios/cpm-2.webp",
+              "alt": "CPM",
+              "epigrafe": "CPM"
+            },
+            {
+              "src": "assets/img/medios/refugio-2.webp",
+              "alt": "CPM",
+              "epigrafe": "Refugio de colectivos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "colectivos",
+      "titulo": "Colectivos",
+      "descripcion": "Lunetas clásicas · Lunetas digitales · Cenefas (interiores).",
+      "tipo": "galeria",
+      "imagenes": [
+        {
+          "src": "assets/img/medios/colectivos-5.webp",
+          "alt": "Colectivo con publicidad en la luneta trasera",
+          "epigrafe": "Colectivos — luneta digital"
+        },
+        {
+          "src": "assets/img/medios/colectivos-1.webp",
+          "alt": "Luneta clásica dentro de un colectivo",
+          "epigrafe": "Lunetas clásicas"
+        },
+        {
+          "src": "assets/img/medios/colectivos-2.webp",
+          "alt": "Aviso en luneta clásica de colectivo",
+          "epigrafe": "Lunetas clásicas"
+        },
+        {
+          "src": "assets/img/medios/colectivos-3.webp",
+          "alt": "Cenefa publicitaria en el interior de un colectivo",
+          "epigrafe": "Cenefas (interiores)"
+        },
+        {
+          "src": "assets/img/medios/colectivos-4.webp",
+          "alt": "Cenefa interior de colectivo con aviso",
+          "epigrafe": "Cenefas (interiores)"
+        },
+        {
+          "src": "assets/img/medios/full-window-y-urbano-full.webp",
+          "alt": "Full Window y Urbano Full",
+          "epigrafe": "Full window (Lineas 19 - 63 - 110 - 113 - 123 - 133 - 140 - 153 - 184 - 194 -195) y Urbano Full (19 - 133 - 153 - 184)"
+        }
+      ],
+      "ciudades": []
+    },
+    {
+      "slug": "trenes",
+      "titulo": "Trenes",
+      "descripcion": "Publicidad en trenes: ploteo exterior, cenefas en el interior y pantallas en estaciones.",
+      "tipo": "galeria",
+      "imagenes": [
+        {
+          "src": "assets/img/medios/ploteo-puertas-y-ventanas-exterior.webp",
+          "alt": "Ploteo de tren en exterior",
+          "epigrafe": "Ploteo de tren en exterior"
+        },
+        {
+          "src": "assets/img/medios/cenefas-interior.webp",
+          "alt": "Cenefas publicitarias en el interior del tren",
+          "epigrafe": "Cenefas en el interior del tren"
+        },
+        {
+          "src": "assets/img/medios/pantallas-en-estaciones.webp",
+          "alt": "Pantallas publicitarias en estaciones de tren",
+          "epigrafe": "Pantallas en estaciones de tren"
+        }
+      ],
+      "ciudades": []
+    },
+    {
+      "slug": "cines",
+      "titulo": "Cines",
+      "descripcion": "Publicidad en salas de cine, antes de la proyección.",
+      "tipo": "galeria",
+      "imagenes": [
+        {
+          "src": "assets/img/medios/cines-sala.webp",
+          "alt": "Sala de cine con pantalla y público",
+          "epigrafe": "Cines"
+        }
+      ],
+      "ciudades": []
+    },
+    {
+      "slug": "aeropuertos",
+      "titulo": "Aeropuertos",
+      "descripcion": "Aeropuertos en todo el país.",
+      "tipo": "galeria",
+      "imagenes": [
+        {
+          "src": "assets/img/medios/aeropuertos-pista.webp",
+          "alt": "Avión comercial en pista de aeropuerto internacional",
+          "epigrafe": "Aeropuertos en todo el país"
+        },
+        {
+          "src": "assets/img/medios/aeropuertos-terminal.webp",
+          "alt": "Avión comercial frente a la terminal",
+          "epigrafe": "Aeropuertos en todo el país"
+        }
+      ],
+      "ciudades": []
+    }
+  ]
+}

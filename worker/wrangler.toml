@@ -1,0 +1,12 @@
+name = "dys-medios-gestion"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+
+# Variables públicas del Worker (no son secretos).
+# Los secretos se cargan aparte con `wrangler secret put ...`:
+#   GOOGLE_CLIENT_ID, GITHUB_TOKEN, SESSION_SECRET, ALLOWED_EMAILS
+[vars]
+GITHUB_REPO = "SergioT24/dysmediagroup"
+GITHUB_BRANCH = "main"
+WORKFLOW_FILE = "deploy-pages.yml"
+ALLOWED_ORIGINS = "https://sergiot24.github.io,http://127.0.0.1:8765,http://localhost:8765"

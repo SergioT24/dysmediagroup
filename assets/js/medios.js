@@ -57,19 +57,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === lightbox) lightbox.close();
   });
 
-  // Ciudades de Vía Pública: slug del hash -> id de la pestaña interna.
-  // Así Inicio puede enlazar directo a cada ciudad (ej. medios.html#via-publica-pilar).
-  const CIUDADES = {
-    caba: 'tab-caba',
-    'vicente-lopez': 'tab-VL',
-    'san-isidro': 'tab-SI',
-    'la-plata': 'tab-la-plata',
-    pilar: 'tab-pilar',
-    rosario: 'tab-rosario',
-    cordoba: 'tab-cordoba',
-    mendoza: 'tab-mendoza',
-  };
-
+  // Enlaces directos desde Inicio u otras páginas:
+  //   medios.html#via-publica            -> abre el rubro
+  //   medios.html#via-publica-pilar      -> abre Vía Pública y la ciudad Pilar
+  // Los ids se generan en scripts/build.mjs como tab-<rubro>[-<ciudad>], así
+  // que cualquier rubro o ciudad nueva funciona sin tocar este archivo.
   function normalizarHash(valor) {
     try {
       return decodeURIComponent(valor)
@@ -81,29 +73,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Si se llega desde Inicio con un hash (ej. medios.html#via-publica o
-  // medios.html#via-publica-pilar), se abre la pestaña/ciudad correspondiente
-  // y se hace scroll hasta las pestañas.
   function activarDesdeHash() {
     const hash = normalizarHash(window.location.hash.slice(1));
     if (!hash) return;
 
-    let tab = document.getElementById(`tab-${hash}`);
-    let ciudad = null;
+    const tab = document.getElementById(`tab-${hash}`);
+    if (!tab) return;
 
-    if (!tab) {
-      const slug = hash.startsWith('via-publica-') ? hash.slice('via-publica-'.length) : hash;
-      const ciudadId = CIUDADES[slug];
-      if (!ciudadId) return;
-      tab = document.getElementById('tab-via-publica');
-      ciudad = document.getElementById(ciudadId);
-      if (ciudad) ciudad.click();
+    // Si es una pestaña interna (ciudad), primero abrir su rubro contenedor.
+    const panelContenedor = tab.closest('[role="tabpanel"]');
+    if (panelContenedor) {
+      const tabRubro = document.getElementById(panelContenedor.getAttribute('aria-labelledby'));
+      if (tabRubro && tabRubro !== tab && tabRubro.getAttribute('role') === 'tab') {
+        tabRubro.click();
+      }
     }
 
-    if (!tab) return;
     tab.click();
-    const grupo = tab.closest('.tabs');
-    if (grupo) grupo.scrollIntoView({ block: 'start' });
+    const grupo = document.querySelector('.tabs') || tab;
+    grupo.scrollIntoView({ block: 'start' });
   }
 
   activarDesdeHash();

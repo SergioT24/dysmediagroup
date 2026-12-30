@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Medios | D&S Mediagroup</title>
+  <title>Medios | D&amp;S Mediagroup</title>
   <meta name="description"
-    content="Medios publicitarios de D&S Mediagroup: TV, vía pública en CABA, La Plata, Pilar, Rosario, Córdoba y Mendoza, colectivos, cines y aeropuertos." />
+    content="Medios publicitarios de D&amp;S Mediagroup: TV, vía pública en CABA, Vicente López, La Plata, Pilar, San Isidro, Rosario, Córdoba y Mendoza, colectivos, trenes, cines, aeropuertos." />
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
@@ -50,10 +50,10 @@
 
     <section>
       <div class="container">
-        <!-- Pestañas principales: TV, Vía Pública, Colectivos, Trenes, Cines y Aeropuertos -->
+        <!-- Pestañas principales de rubros (se generan desde data/medios.json) -->
         <div class="tabs" role="tablist" aria-label="Rubros de medios">
-          <button type="button" class="tab" role="tab" id="tab-tv" aria-controls="panel-tv" aria-selected="true"
-            tabindex="0">
+          <button type="button" class="tab" role="tab" id="tab-tv" aria-controls="panel-tv"
+            aria-selected="true" tabindex="0">
             TV
           </button>
           <button type="button" class="tab" role="tab" id="tab-via-publica" aria-controls="panel-via-publica"
@@ -68,8 +68,8 @@
             aria-selected="false" tabindex="-1">
             Trenes
           </button>
-          <button type="button" class="tab" role="tab" id="tab-cines" aria-controls="panel-cines" aria-selected="false"
-            tabindex="-1">
+          <button type="button" class="tab" role="tab" id="tab-cines" aria-controls="panel-cines"
+            aria-selected="false" tabindex="-1">
             Cines
           </button>
           <button type="button" class="tab" role="tab" id="tab-aeropuertos" aria-controls="panel-aeropuertos"
@@ -78,346 +78,251 @@
           </button>
         </div>
 
-        <!-- ===================== TV ===================== -->
+        <!-- Paneles de cada rubro (se generan desde data/medios.json) -->
         <div class="tabpanel" role="tabpanel" id="panel-tv" aria-labelledby="tab-tv">
-          <h3>TV</h3>
+          <h2>TV</h2>
           <p>Publicidad en televisión: canales de aire y cable.</p>
-
-          <!-- Logos de los canales con los que trabajamos -->
           <div class="logos-medios">
             <figure class="logo-medio">
-              <img src="assets/img/medios/logo-canal-13.png" alt="Canal 13" width="479" height="480" loading="lazy" />
+              <img src="assets/img/medios/logo-canal-13.png" alt="Canal 13" width="479" height="480" loading="lazy" decoding="async" />
               <figcaption>Canal 13</figcaption>
             </figure>
             <figure class="logo-medio">
-              <img src="assets/img/medios/logo-tn.png" alt="TN" width="445" height="222" loading="lazy" />
+              <img src="assets/img/medios/logo-tn.png" alt="TN" width="445" height="222" loading="lazy" decoding="async" />
               <figcaption>TN</figcaption>
             </figure>
           </div>
-
           <a class="btn btn-primary" href="contacto.html?medio=TV">Solicitar propuesta</a>
         </div>
 
-        <!-- ===================== VÍA PÚBLICA ===================== -->
         <div class="tabpanel" role="tabpanel" id="panel-via-publica" aria-labelledby="tab-via-publica" hidden>
-          <h3>Vía Pública</h3>
+          <h2>Vía Pública</h2>
           <p>Elegí una ciudad para ver las ubicaciones y soportes disponibles.</p>
-
-          <!-- Segunda fila de pestañas: ciudades de Vía Pública -->
           <div class="subtabs" role="tablist" aria-label="Ciudades de Vía Pública">
-            <button type="button" class="subtab" role="tab" id="tab-caba" aria-controls="panel-caba"
-              aria-selected="true" tabindex="0">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-caba" aria-controls="panel-via-publica-caba" aria-selected="true" tabindex="0">
               CABA
             </button>
-            <button type="button" class="subtab" role="tab" id="tab-VL" aria-controls="panel-VL" aria-selected="false"
-              tabindex="-1">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-vicente-lopez" aria-controls="panel-via-publica-vicente-lopez" aria-selected="false" tabindex="-1">
               Vicente López
             </button>
-            <button type="button" class="subtab" role="tab" id="tab-la-plata" aria-controls="panel-la-plata"
-              aria-selected="false" tabindex="-1">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-la-plata" aria-controls="panel-via-publica-la-plata" aria-selected="false" tabindex="-1">
               La Plata
             </button>
-            <button type="button" class="subtab" role="tab" id="tab-pilar" aria-controls="panel-pilar"
-              aria-selected="false" tabindex="-1">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-pilar" aria-controls="panel-via-publica-pilar" aria-selected="false" tabindex="-1">
               Pilar
             </button>
-            <button type="button" class="subtab" role="tab" id="tab-SI" aria-controls="panel-SI" aria-selected="false"
-              tabindex="-1">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-san-isidro" aria-controls="panel-via-publica-san-isidro" aria-selected="false" tabindex="-1">
               San Isidro
             </button>
-            <button type="button" class="subtab" role="tab" id="tab-rosario" aria-controls="panel-rosario"
-              aria-selected="false" tabindex="-1">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-rosario" aria-controls="panel-via-publica-rosario" aria-selected="false" tabindex="-1">
               Rosario
             </button>
-            <button type="button" class="subtab" role="tab" id="tab-cordoba" aria-controls="panel-cordoba"
-              aria-selected="false" tabindex="-1">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-cordoba" aria-controls="panel-via-publica-cordoba" aria-selected="false" tabindex="-1">
               Córdoba
             </button>
-            <button type="button" class="subtab" role="tab" id="tab-mendoza" aria-controls="panel-mendoza"
-              aria-selected="false" tabindex="-1">
+            <button type="button" class="subtab" role="tab" id="tab-via-publica-mendoza" aria-controls="panel-via-publica-mendoza" aria-selected="false" tabindex="-1">
               Mendoza
             </button>
           </div>
-
-          <!-- CABA -->
-          <div class="subtabpanel" role="tabpanel" id="panel-caba" aria-labelledby="tab-caba">
-            <h4>CABA</h4>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-caba" aria-labelledby="tab-via-publica-caba">
+            <h3>CABA</h3>
             <p>Ubicaciones y soportes de vía pública en CABA.</p>
             <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/chupete-puerto-madero.webp"
-                data-caption="Chupete - Puerto Madero">
-                <img src="assets/img/medios/chupete-puerto-madero.webp" alt="Chupete publicitario en Puerto Madero"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/chupete-puerto-madero.webp" data-caption="Chupete - Puerto Madero">
+                <img src="assets/img/medios/chupete-puerto-madero.webp" alt="Chupete publicitario en Puerto Madero" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto"
-                data-src="assets/img/medios/kiosco-flores-diarios-revistas-digital.webp"
-                data-caption="Kiosco de flores/revista/diarios digital">
-                <img src="assets/img/medios/kiosco-flores-diarios-revistas-digital.webp"
-                  alt="Kiosco con pantalla digital" loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/kiosco-flores-diarios-revistas-digital.webp" data-caption="Kiosco de flores/revista/diarios digital">
+                <img src="assets/img/medios/kiosco-flores-diarios-revistas-digital.webp" alt="Kiosco con pantalla digital" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/totem-digital.webp"
-                data-caption="Totem digital">
-                <img src="assets/img/medios/totem-digital.webp" alt="Totem digital" loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/totem-digital.webp" data-caption="Totem digital">
+                <img src="assets/img/medios/totem-digital.webp" alt="Totem digital" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/superpantalla-digital-microcentro.webp"
-                data-caption="Superpantalla digital en microcentro">
-                <img src="assets/img/medios/superpantalla-digital-microcentro.webp" alt="Super pantalla digital"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/superpantalla-digital-microcentro.webp" data-caption="Superpantalla digital en microcentro">
+                <img src="assets/img/medios/superpantalla-digital-microcentro.webp" alt="Super pantalla digital" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/espectaculares.webp"
-                data-caption="Aviso de gran porte">
-                <img src="assets/img/medios/espectaculares.webp" alt="Aviso de gran porte" loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/espectaculares.webp" data-caption="Aviso de gran porte">
+                <img src="assets/img/medios/espectaculares.webp" alt="Aviso de gran porte" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/formatos-especiales.webp"
-                data-caption="Pantallas con formatos especiales">
-                <img src="assets/img/medios/formatos-especiales.webp" alt="Pantallas con formatos especiales"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/formatos-especiales.webp" data-caption="Pantallas con formatos especiales">
+                <img src="assets/img/medios/formatos-especiales.webp" alt="Pantallas con formatos especiales" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/grandes-formatos-columnas.webp"
-                data-caption="Pantallas con formatos especiales">
-                <img src="assets/img/medios/grandes-formatos-columnas.webp" alt="Pantallas con formatos especiales"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/grandes-formatos-columnas.webp" data-caption="Pantallas con formatos especiales">
+                <img src="assets/img/medios/grandes-formatos-columnas.webp" alt="Pantallas con formatos especiales" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/kiosco-flores-diarios-revistas.webp"
-                data-caption="Kioscos de flores/diarios/revistas">
-                <img src="assets/img/medios/kiosco-flores-diarios-revistas.webp" alt="Kioscos de diarios"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/kiosco-flores-diarios-revistas.webp" data-caption="Kioscos de flores/diarios/revistas">
+                <img src="assets/img/medios/kiosco-flores-diarios-revistas.webp" alt="Kioscos de diarios" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/refugio-de-colectivos.webp"
-                data-caption="Refugio de colectivos">
-                <img src="assets/img/medios/refugio-de-colectivos.webp" alt="Refugio de colectivos" loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/refugio-de-colectivos.webp" data-caption="Refugio de colectivos">
+                <img src="assets/img/medios/refugio-de-colectivos.webp" alt="Refugio de colectivos" loading="lazy" decoding="async" />
               </button>
               <button type="button" class="foto" data-src="assets/img/medios/totem.webp" data-caption="Totem">
-                <img src="assets/img/medios/totem.webp" alt="Totem" loading="lazy" />
+                <img src="assets/img/medios/totem.webp" alt="Totem" loading="lazy" decoding="async" />
               </button>
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20CABA">Solicitar
-              propuesta</a>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20CABA">Solicitar propuesta</a>
           </div>
-
-          <!-- La Plata -->
-          <div class="subtabpanel" role="tabpanel" id="panel-la-plata" aria-labelledby="tab-la-plata" hidden>
-            <h4>La Plata</h4>
-            <p>Ubicaciones y soportes de vía pública en La Plata.</p>
-            <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/refugio-lp.webp"
-                data-caption="Refugio de colectivos">
-                <img src="assets/img/medios/refugio-lp.webp" alt="Refugio de colectivos con publicidad en La Plata"
-                  loading="lazy" />
-              </button>
-            </div>
-            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20La%20Plata">Solicitar
-              propuesta</a>
-          </div>
-
-          <!-- Vicente López -->
-          <div class="subtabpanel" role="tabpanel" id="panel-VL" aria-labelledby="tab-VL" hidden>
-            <h4>Vicente López</h4>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-vicente-lopez" aria-labelledby="tab-via-publica-vicente-lopez" hidden>
+            <h3>Vicente López</h3>
             <p>Ubicaciones y soportes de vía pública en Vicente López.</p>
             <div class="galeria">
               <button type="button" class="foto" data-src="assets/img/medios/totem-vl.webp" data-caption="Tótem">
-                <img src="assets/img/medios/totem-vl.webp" alt="Tótem publicitario en Vicente López" loading="lazy" />
+                <img src="assets/img/medios/totem-vl.webp" alt="Tótem publicitario en Vicente López" loading="lazy" decoding="async" />
               </button>
               <button type="button" class="foto" data-src="assets/img/medios/refugio-vl.webp" data-caption="Refugio">
-                <img src="assets/img/medios/refugio-vl.webp" alt="Refugio con publicidad en Vicente López"
-                  loading="lazy" />
+                <img src="assets/img/medios/refugio-vl.webp" alt="Refugio con publicidad en Vicente López" loading="lazy" decoding="async" />
               </button>
             </div>
-            <a class="btn btn-primary"
-              href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Vicente%20L%C3%B3pez">Solicitar
-              propuesta</a>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Vicente%20L%C3%B3pez">Solicitar propuesta</a>
           </div>
-
-          <!-- Pilar -->
-          <div class="subtabpanel" role="tabpanel" id="panel-pilar" aria-labelledby="tab-pilar" hidden>
-            <h4>Pilar</h4>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-la-plata" aria-labelledby="tab-via-publica-la-plata" hidden>
+            <h3>La Plata</h3>
+            <p>Ubicaciones y soportes de vía pública en La Plata.</p>
+            <div class="galeria">
+              <button type="button" class="foto" data-src="assets/img/medios/refugio-lp.webp" data-caption="Refugio de colectivos">
+                <img src="assets/img/medios/refugio-lp.webp" alt="Refugio de colectivos con publicidad en La Plata" loading="lazy" decoding="async" />
+              </button>
+            </div>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20La%20Plata">Solicitar propuesta</a>
+          </div>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-pilar" aria-labelledby="tab-via-publica-pilar" hidden>
+            <h3>Pilar</h3>
             <p>Ubicaciones y soportes de vía pública en Pilar.</p>
             <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/transluminados.webp"
-                data-caption="Transluminados">
-                <img src="assets/img/medios/transluminados.webp"
-                  alt="Transluminado con publicidad en la vía pública de Pilar" loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/transluminados.webp" data-caption="Transluminados">
+                <img src="assets/img/medios/transluminados.webp" alt="Transluminado con publicidad en la vía pública de Pilar" loading="lazy" decoding="async" />
               </button>
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Pilar">Solicitar
-              propuesta</a>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Pilar">Solicitar propuesta</a>
           </div>
-
-          <!-- San Isidro -->
-          <div class="subtabpanel" role="tabpanel" id="panel-SI" aria-labelledby="tab-SI" hidden>
-            <h4>San Isidro</h4>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-san-isidro" aria-labelledby="tab-via-publica-san-isidro" hidden>
+            <h3>San Isidro</h3>
             <p>Ubicaciones y soportes de vía pública en San Isidro.</p>
             <div class="galeria">
               <button type="button" class="foto" data-src="assets/img/medios/totem-2-si.webp" data-caption="Tótem">
-                <img src="assets/img/medios/totem-2-si.webp" alt="Tótem publicitario en San Isidro" loading="lazy" />
+                <img src="assets/img/medios/totem-2-si.webp" alt="Tótem publicitario en San Isidro" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/totem-digital-si.webp"
-                data-caption="Tótem digital">
-                <img src="assets/img/medios/totem-digital-si.webp" alt="Tótem digital en San Isidro" loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/totem-digital-si.webp" data-caption="Tótem digital">
+                <img src="assets/img/medios/totem-digital-si.webp" alt="Tótem digital en San Isidro" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/portico-digital-si.webp"
-                data-caption="Pórtico digital">
-                <img src="assets/img/medios/portico-digital-si.webp" alt="Pórtico digital en San Isidro"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/portico-digital-si.webp" data-caption="Pórtico digital">
+                <img src="assets/img/medios/portico-digital-si.webp" alt="Pórtico digital en San Isidro" loading="lazy" decoding="async" />
               </button>
               <button type="button" class="foto" data-src="assets/img/medios/refugio-si.webp" data-caption="Refugio">
-                <img src="assets/img/medios/refugio-si.webp" alt="Refugio con publicidad en San Isidro"
-                  loading="lazy" />
+                <img src="assets/img/medios/refugio-si.webp" alt="Refugio con publicidad en San Isidro" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/grandes-formatos-porticos.webp"
-                data-caption="Pantallas con formatos especiales">
-                <img src="assets/img/medios/grandes-formatos-porticos.webp" alt="Pantallas con formatos especiales"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/grandes-formatos-porticos.webp" data-caption="Pantallas con formatos especiales">
+                <img src="assets/img/medios/grandes-formatos-porticos.webp" alt="Pantallas con formatos especiales" loading="lazy" decoding="async" />
               </button>
               <button type="button" class="foto" data-src="assets/img/medios/totem-si.webp" data-caption="Tótem">
-                <img src="assets/img/medios/totem-si.webp" alt="Tótem publicitario en San Isidro" loading="lazy" />
+                <img src="assets/img/medios/totem-si.webp" alt="Tótem publicitario en San Isidro" loading="lazy" decoding="async" />
               </button>
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20San%20Isidro">Solicitar
-              propuesta</a>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20San%20Isidro">Solicitar propuesta</a>
           </div>
-
-          <!-- Rosario -->
-          <div class="subtabpanel" role="tabpanel" id="panel-rosario" aria-labelledby="tab-rosario" hidden>
-            <h4>Rosario</h4>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-rosario" aria-labelledby="tab-via-publica-rosario" hidden>
+            <h3>Rosario</h3>
             <p>Ubicaciones y soportes de vía pública en Rosario.</p>
             <div class="galeria">
-              <button type="button" class="foto" data-src="assets/img/medios/refugio-r.webp"
-                data-caption="Refugio de colectivos">
-                <img src="assets/img/medios/refugio-r.webp" alt="Refugio de colectivos con publicidad en Rosario"
-                  loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/refugio-r.webp" data-caption="Refugio de colectivos">
+                <img src="assets/img/medios/refugio-r.webp" alt="Refugio de colectivos con publicidad en Rosario" loading="lazy" decoding="async" />
               </button>
               <button type="button" class="foto" data-src="assets/img/medios/totem-r.webp" data-caption="Tótem">
-                <img src="assets/img/medios/totem-r.webp" alt="Tótem publicitario en Rosario" loading="lazy" />
+                <img src="assets/img/medios/totem-r.webp" alt="Tótem publicitario en Rosario" loading="lazy" decoding="async" />
               </button>
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Rosario">Solicitar
-              propuesta</a>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Rosario">Solicitar propuesta</a>
           </div>
-
-          <!-- Córdoba -->
-          <div class="subtabpanel" role="tabpanel" id="panel-cordoba" aria-labelledby="tab-cordoba" hidden>
-            <h4>Córdoba</h4>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-cordoba" aria-labelledby="tab-via-publica-cordoba" hidden>
+            <h3>Córdoba</h3>
             <p>Ubicaciones y soportes de vía pública en Córdoba.</p>
             <div class="galeria">
               <button type="button" class="foto" data-src="assets/img/medios/sextuple.jpeg" data-caption="Sextuple">
-                <img src="assets/img/medios/sextuple.jpeg" alt="Cartel chupete" loading="lazy" />
+                <img src="assets/img/medios/sextuple.jpeg" alt="Cartel chupete" loading="lazy" decoding="async" />
               </button>
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20C%C3%B3rdoba">Solicitar
-              propuesta</a>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20C%C3%B3rdoba">Solicitar propuesta</a>
           </div>
-
-          <!-- Mendoza -->
-          <div class="subtabpanel" role="tabpanel" id="panel-mendoza" aria-labelledby="tab-mendoza" hidden>
-            <h4>Mendoza</h4>
+          <div class="subtabpanel" role="tabpanel" id="panel-via-publica-mendoza" aria-labelledby="tab-via-publica-mendoza" hidden>
+            <h3>Mendoza</h3>
             <p>Ubicaciones y soportes de vía pública en Mendoza.</p>
             <div class="galeria">
               <button type="button" class="foto" data-src="assets/img/medios/chupete.webp" data-caption="Chupete">
-                <img src="assets/img/medios/chupete.webp" alt="Cartel chupete" loading="lazy" />
+                <img src="assets/img/medios/chupete.webp" alt="Cartel chupete" loading="lazy" decoding="async" />
               </button>
               <button type="button" class="foto" data-src="assets/img/medios/cpm-2.webp" data-caption="CPM">
-                <img src="assets/img/medios/cpm-2.webp" alt="CPM" loading="lazy" />
+                <img src="assets/img/medios/cpm-2.webp" alt="CPM" loading="lazy" decoding="async" />
               </button>
-              <button type="button" class="foto" data-src="assets/img/medios/refugio-2.webp"
-                data-caption="Refugio de colectivos">
-                <img src="assets/img/medios/refugio-2.webp" alt="CPM" loading="lazy" />
+              <button type="button" class="foto" data-src="assets/img/medios/refugio-2.webp" data-caption="Refugio de colectivos">
+                <img src="assets/img/medios/refugio-2.webp" alt="CPM" loading="lazy" decoding="async" />
               </button>
             </div>
-            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Mendoza">Solicitar
-              propuesta</a>
+            <a class="btn btn-primary" href="contacto.html?medio=V%C3%ADa%20P%C3%BAblica%20-%20Mendoza">Solicitar propuesta</a>
           </div>
         </div>
 
-        <!-- ===================== COLECTIVOS ===================== -->
         <div class="tabpanel" role="tabpanel" id="panel-colectivos" aria-labelledby="tab-colectivos" hidden>
-          <h3>Colectivos</h3>
+          <h2>Colectivos</h2>
           <p>Lunetas clásicas · Lunetas digitales · Cenefas (interiores).</p>
           <div class="galeria">
-            <button type="button" class="foto" data-src="assets/img/medios/colectivos-5.webp"
-              data-caption="Colectivos — luneta digital">
-              <img src="assets/img/medios/colectivos-5.webp" alt="Colectivo con publicidad en la luneta trasera"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/colectivos-5.webp" data-caption="Colectivos — luneta digital">
+              <img src="assets/img/medios/colectivos-5.webp" alt="Colectivo con publicidad en la luneta trasera" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/colectivos-1.webp"
-              data-caption="Lunetas clásicas">
-              <img src="assets/img/medios/colectivos-1.webp" alt="Luneta clásica dentro de un colectivo"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/colectivos-1.webp" data-caption="Lunetas clásicas">
+              <img src="assets/img/medios/colectivos-1.webp" alt="Luneta clásica dentro de un colectivo" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/colectivos-2.webp"
-              data-caption="Lunetas clásicas">
-              <img src="assets/img/medios/colectivos-2.webp" alt="Aviso en luneta clásica de colectivo"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/colectivos-2.webp" data-caption="Lunetas clásicas">
+              <img src="assets/img/medios/colectivos-2.webp" alt="Aviso en luneta clásica de colectivo" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/colectivos-3.webp"
-              data-caption="Cenefas (interiores)">
-              <img src="assets/img/medios/colectivos-3.webp" alt="Cenefa publicitaria en el interior de un colectivo"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/colectivos-3.webp" data-caption="Cenefas (interiores)">
+              <img src="assets/img/medios/colectivos-3.webp" alt="Cenefa publicitaria en el interior de un colectivo" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/colectivos-4.webp"
-              data-caption="Cenefas (interiores)">
-              <img src="assets/img/medios/colectivos-4.webp" alt="Cenefa interior de colectivo con aviso"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/colectivos-4.webp" data-caption="Cenefas (interiores)">
+              <img src="assets/img/medios/colectivos-4.webp" alt="Cenefa interior de colectivo con aviso" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/full-window-y-urbano-full.webp"
-              data-caption="Full window (Lineas 19 - 63 - 110 - 113 - 123 - 133 - 140 - 153 - 184 - 194 -195) y Urbano Full (19 - 133 - 153 - 184)">
-              <img src="assets/img/medios/full-window-y-urbano-full.webp" alt="Full Window y Urbano Full"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/full-window-y-urbano-full.webp" data-caption="Full window (Lineas 19 - 63 - 110 - 113 - 123 - 133 - 140 - 153 - 184 - 194 -195) y Urbano Full (19 - 133 - 153 - 184)">
+              <img src="assets/img/medios/full-window-y-urbano-full.webp" alt="Full Window y Urbano Full" loading="lazy" decoding="async" />
             </button>
           </div>
           <a class="btn btn-primary" href="contacto.html?medio=Colectivos">Solicitar propuesta</a>
         </div>
 
-        <!-- ===================== TRENES ===================== -->
         <div class="tabpanel" role="tabpanel" id="panel-trenes" aria-labelledby="tab-trenes" hidden>
-          <h3>Trenes</h3>
+          <h2>Trenes</h2>
           <p>Publicidad en trenes: ploteo exterior, cenefas en el interior y pantallas en estaciones.</p>
           <div class="galeria">
-            <button type="button" class="foto" data-src="assets/img/medios/ploteo-puertas-y-ventanas-exterior.webp"
-              data-caption="Ploteo de tren en exterior">
-              <img src="assets/img/medios/ploteo-puertas-y-ventanas-exterior.webp" alt="Ploteo de tren en exterior"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/ploteo-puertas-y-ventanas-exterior.webp" data-caption="Ploteo de tren en exterior">
+              <img src="assets/img/medios/ploteo-puertas-y-ventanas-exterior.webp" alt="Ploteo de tren en exterior" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/cenefas-interior.webp"
-              data-caption="Cenefas en el interior del tren">
-              <img src="assets/img/medios/cenefas-interior.webp" alt="Cenefas publicitarias en el interior del tren"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/cenefas-interior.webp" data-caption="Cenefas en el interior del tren">
+              <img src="assets/img/medios/cenefas-interior.webp" alt="Cenefas publicitarias en el interior del tren" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/pantallas-en-estaciones.webp"
-              data-caption="Pantallas en estaciones de tren">
-              <img src="assets/img/medios/pantallas-en-estaciones.webp"
-                alt="Pantallas publicitarias en estaciones de tren" loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/pantallas-en-estaciones.webp" data-caption="Pantallas en estaciones de tren">
+              <img src="assets/img/medios/pantallas-en-estaciones.webp" alt="Pantallas publicitarias en estaciones de tren" loading="lazy" decoding="async" />
             </button>
           </div>
           <a class="btn btn-primary" href="contacto.html?medio=Trenes">Solicitar propuesta</a>
         </div>
 
-        <!-- ===================== CINES ===================== -->
         <div class="tabpanel" role="tabpanel" id="panel-cines" aria-labelledby="tab-cines" hidden>
-          <h3>Cines</h3>
+          <h2>Cines</h2>
           <p>Publicidad en salas de cine, antes de la proyección.</p>
           <div class="galeria">
             <button type="button" class="foto" data-src="assets/img/medios/cines-sala.webp" data-caption="Cines">
-              <img src="assets/img/medios/cines-sala.webp" alt="Sala de cine con pantalla y público" loading="lazy" />
+              <img src="assets/img/medios/cines-sala.webp" alt="Sala de cine con pantalla y público" loading="lazy" decoding="async" />
             </button>
           </div>
           <a class="btn btn-primary" href="contacto.html?medio=Cines">Solicitar propuesta</a>
         </div>
 
-        <!-- ===================== AEROPUERTOS ===================== -->
         <div class="tabpanel" role="tabpanel" id="panel-aeropuertos" aria-labelledby="tab-aeropuertos" hidden>
-          <h3>Aeropuertos</h3>
+          <h2>Aeropuertos</h2>
           <p>Aeropuertos en todo el país.</p>
           <div class="galeria">
-            <button type="button" class="foto" data-src="assets/img/medios/aeropuertos-pista.webp"
-              data-caption="Aeropuertos en todo el país">
-              <img src="assets/img/medios/aeropuertos-pista.webp"
-                alt="Avión comercial en pista de aeropuerto internacional" loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/aeropuertos-pista.webp" data-caption="Aeropuertos en todo el país">
+              <img src="assets/img/medios/aeropuertos-pista.webp" alt="Avión comercial en pista de aeropuerto internacional" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="foto" data-src="assets/img/medios/aeropuertos-terminal.webp"
-              data-caption="Aeropuertos en todo el país">
-              <img src="assets/img/medios/aeropuertos-terminal.webp" alt="Avión comercial frente a la terminal"
-                loading="lazy" />
+            <button type="button" class="foto" data-src="assets/img/medios/aeropuertos-terminal.webp" data-caption="Aeropuertos en todo el país">
+              <img src="assets/img/medios/aeropuertos-terminal.webp" alt="Avión comercial frente a la terminal" loading="lazy" decoding="async" />
             </button>
           </div>
           <a class="btn btn-primary" href="contacto.html?medio=Aeropuertos">Solicitar propuesta</a>
@@ -461,10 +366,10 @@
           <ul>
             <li>
               <p>WhatsApp</p>
-              <a href="https://wa.me/5491133011495" target="_blank" rel="noopener">11 3301-1495</a> - 
+              <a href="https://wa.me/5491133011495" target="_blank" rel="noopener">11 3301-1495</a> -
               <a href="https://wa.me/5491154007302" target="_blank" rel="noopener">11 5400-7302</a>
             </li>
-            <li><a href="mailto:dysgroupok@gmail.com">dysmedios.info@gmail.com </a></li>
+            <li><a href="mailto:dysmedios.info@gmail.com">dysmedios.info@gmail.com</a></li>
             <li>CABA, Argentina</li>
           </ul>
         </div>

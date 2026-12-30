@@ -24,6 +24,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Generar páginas desde data/medios.json
+        run: node scripts/build.mjs
+
       - name: Configurar Pages
         uses: actions/configure-pages@v5
 

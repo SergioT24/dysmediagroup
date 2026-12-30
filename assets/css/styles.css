@@ -2137,7 +2137,7 @@ section {
   display: none;
 }
 
-.tabpanel h3 {
+.tabpanel > h2 {
   color: var(--navy);
   font-size: 1.4rem;
   margin: 0 0 0.6rem;
@@ -2318,7 +2318,7 @@ section {
   display: none;
 }
 
-.subtabpanel h4 {
+.subtabpanel > h3 {
   margin: 1.25rem 0 0.4rem;
   font-size: 1.15rem;
   color: var(--navy);
