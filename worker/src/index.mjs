@@ -530,7 +530,9 @@ async function manejar(request, env) {
 
   try {
     if (ruta === '/' || ruta === '/gestion' || ruta === '/gestion/' ||
-        ruta.startsWith('/assets/') || ruta === '/data/medios.json') {
+        ruta.startsWith('/assets/') || ruta === '/data/medios.json' ||
+        ruta === '/medios.html' || ruta === '/index.html' ||
+        ruta === '/contacto.html' || ruta === '/nosotros.html') {
       if (request.method !== 'GET') throw new HttpError(405, 'Método no permitido.');
       const cfg = configuracion(env);
       let repoRuta = ruta;
@@ -551,6 +553,11 @@ async function manejar(request, env) {
       else if (ruta.endsWith('.jpg') || ruta.endsWith('.jpeg')) headers.set('content-type', 'image/jpeg');
       else if (ruta.endsWith('.svg')) headers.set('content-type', 'image/svg+xml');
       return new Response(resp.body, { status: 200, headers });
+    }
+
+    if (ruta === '/api/public-medios' && request.method === 'GET') {
+      const cfg = configuracion(env);
+      return json(await handleGetMedios(env, cfg), 200, cors);
     }
 
     if (ruta === '/api/health' && request.method === 'GET') {
