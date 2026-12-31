@@ -554,6 +554,47 @@ async function manejar(request, env) {
   const ruta = url.pathname.replace(/\/+$/, '') || '/';
 
   try {
+    if (ruta === '/assets/js/main.js') {
+      const mainJs = [
+        "document.addEventListener('DOMContentLoaded', function () {",
+        "  var toggle = document.querySelector('.nav-toggle');",
+        "  var nav = document.querySelector('.site-nav');",
+        "  if (toggle && nav) {",
+        "    toggle.addEventListener('click', function () {",
+        "      var abierto = nav.classList.toggle('is-open');",
+        "      toggle.setAttribute('aria-expanded', String(abierto));",
+        "    });",
+        "  }",
+        "  var yearEl = document.querySelector('[data-year]');",
+        "  if (yearEl) yearEl.textContent = String(new Date().getFullYear());",
+        "  var footerBottom = document.querySelector('.footer-bottom');",
+        "  if (!footerBottom) return;",
+        "  var counter = document.createElement('p');",
+        "  counter.className = 'visit-counter';",
+        "  counter.textContent = 'Visitas: cargando';",
+        "  var style = document.createElement('style');",
+        "  style.textContent = '.visit-counter{min-width:7.5rem;text-align:right;color:#8ea4b8;font-variant-numeric:tabular-nums}';",
+        "  document.head.appendChild(style);",
+        "  footerBottom.appendChild(counter);",
+        "  fetch('https://dys-medios-gestion.dysmediagroupedition.workers.dev/api/visit', {",
+        "    method: 'POST', cache: 'no-store', headers: { Accept: 'application/json' }",
+        "  }).then(function (response) {",
+        "    if (!response.ok) throw new Error('No se pudo cargar el contador');",
+        "    return response.json();",
+        "  }).then(function (result) {",
+        "    if (Number.isFinite(result.total)) counter.textContent = 'Visitas: ' + result.total.toLocaleString('es-AR');",
+        "  }).catch(function () { counter.remove(); });",
+        "});",
+      ].join('\n');
+      return new Response(mainJs, {
+        status: 200,
+        headers: {
+          'content-type': 'application/javascript; charset=utf-8',
+          'cache-control': 'no-store',
+        },
+      });
+    }
+
     if (ruta === '/' || ruta === '/gestion' || ruta === '/gestion/' ||
         ruta.startsWith('/assets/') || ruta === '/data/medios.json' ||
         ruta === '/medios.html' || ruta === '/index.html' ||
