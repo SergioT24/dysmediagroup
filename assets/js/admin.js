@@ -350,6 +350,15 @@
     return lista;
   }
 
+  function contarImagenesRubro(r) {
+    if (r.tipo === 'secciones') {
+      return (Array.isArray(r.secciones) ? r.secciones : []).reduce(function (total, seccion) {
+        return total + (Array.isArray(seccion.imagenes) ? seccion.imagenes.length : 0);
+      }, 0);
+    }
+    return Array.isArray(r.imagenes) ? r.imagenes.length : 0;
+  }
+
   function liberarPreviews() {
     if (!state.data) return;
     imagenesDe(state.data).forEach(function (img) {
@@ -565,9 +574,10 @@
     var rubros = state.data.rubros;
     var items = rubros.map(function (r, i) {
       var activo = r === state.selectedRubro;
+      var cantidadImagenes = contarImagenesRubro(r);
       var detalle = r.tipo === 'ciudades'
         ? (r.ciudades.length + (r.ciudades.length === 1 ? ' ciudad' : ' ciudades'))
-        : (r.imagenes.length + (r.imagenes.length === 1 ? ' imagen' : ' imágenes'));
+        : (cantidadImagenes + (cantidadImagenes === 1 ? ' imagen' : ' imágenes'));
       return '<li><button type="button" class="rubro-item' + (activo ? ' is-active' : '') + '" data-action="rubro-select" data-index="' + i + '"' +
         (activo ? ' aria-current="true"' : '') + '>' +
         '<span class="rubro-item-icon">' + iconoRubro(r) + '</span>' +
