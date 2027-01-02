@@ -15,69 +15,6 @@
           "descripcion": "Programas de Canal 13",
           "imagenes": [
             {
-              "src": "assets/img/medios/tv-canal-trece-canal-13-logo-db6aad.webp",
-              "alt": "Canal 13",
-              "epigrafe": "Canal 13",
-              "ancho": 1051,
-              "alto": 1152
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-a-la-barbarossa-a73044.webp",
-              "alt": "A la Barbarossa",
-              "epigrafe": "A la Barbarossa",
-              "ancho": 973,
-              "alto": 816
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-arriba-america-dbdd19.webp",
-              "alt": "Arriba América",
-              "epigrafe": "Arriba América",
-              "ancho": 963,
-              "alto": 892
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-corta-por-lozano-aed669.webp",
-              "alt": "Cortá por Lozano",
-              "epigrafe": "Cortá por Lozano",
-              "ancho": 964,
-              "alto": 812
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-cuestion-de-peso-0ddf80.webp",
-              "alt": "Cuestión de Peso",
-              "epigrafe": "Cuestión de Peso",
-              "ancho": 1024,
-              "alto": 1027
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-la-cocina-rebelde-c35e97.webp",
-              "alt": "La Cocina Rebelde",
-              "epigrafe": "La Cocina Rebelde",
-              "ancho": 923,
-              "alto": 899
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-nuevo-programa-de-adrian-pallares-2c005f.webp",
-              "alt": "Nuevo Programa de Adrián Pallares",
-              "epigrafe": "Nuevo Programa de Adrián Pallares",
-              "ancho": 972,
-              "alto": 900
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-ph-podemos-hablar-660b8a.webp",
-              "alt": "PH - Podemos Hablar",
-              "epigrafe": "PH - Podemos Hablar",
-              "ancho": 974,
-              "alto": 913
-            },
-            {
-              "src": "assets/img/medios/tv-canal-13-polemica-en-el-bar-52b889.webp",
-              "alt": "Polemica en el Bar",
-              "epigrafe": "Polemica en el Bar",
-              "ancho": 970,
-              "alto": 888
-            },
-            {
               "src": "assets/img/medios/tv-canal-13-1002412077-d7dd35.webp",
               "alt": "CLINK",
               "epigrafe": "CLINK",
@@ -90,6 +27,62 @@
               "epigrafe": "LOS 8 ESCALONES",
               "ancho": 992,
               "alto": 558
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-la-cocina-rebelde-c35e97.webp",
+              "alt": "La Cocina Rebelde",
+              "epigrafe": "La Cocina Rebelde",
+              "ancho": 923,
+              "alto": 899
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-cuestion-de-peso-0ddf80.webp",
+              "alt": "Cuestión de Peso",
+              "epigrafe": "Cuestión de Peso",
+              "ancho": 1024,
+              "alto": 1027
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-a-la-barbarossa-a73044.webp",
+              "alt": "A la Barbarossa",
+              "epigrafe": "A la Barbarossa",
+              "ancho": 973,
+              "alto": 816
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-corta-por-lozano-aed669.webp",
+              "alt": "Cortá por Lozano",
+              "epigrafe": "Cortá por Lozano",
+              "ancho": 964,
+              "alto": 812
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-ph-podemos-hablar-660b8a.webp",
+              "alt": "PH - Podemos Hablar",
+              "epigrafe": "PH - Podemos Hablar",
+              "ancho": 974,
+              "alto": 913
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-nuevo-programa-de-adrian-pallares-2c005f.webp",
+              "alt": "Nuevo Programa de Adrián Pallares",
+              "epigrafe": "Nuevo Programa de Adrián Pallares",
+              "ancho": 972,
+              "alto": 900
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-arriba-america-dbdd19.webp",
+              "alt": "Arriba América",
+              "epigrafe": "Arriba América",
+              "ancho": 963,
+              "alto": 892
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-polemica-en-el-bar-52b889.webp",
+              "alt": "Polemica en el Bar",
+              "epigrafe": "Polemica en el Bar",
+              "ancho": 970,
+              "alto": 888
             }
           ]
         },
