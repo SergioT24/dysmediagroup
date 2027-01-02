@@ -76,6 +76,20 @@
               "epigrafe": "Polemica en el Bar",
               "ancho": 970,
               "alto": 888
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-1002412077-d7dd35.webp",
+              "alt": "CLINK",
+              "epigrafe": "CLINK",
+              "ancho": 992,
+              "alto": 536
+            },
+            {
+              "src": "assets/img/medios/tv-canal-13-1002412080-c314c1.webp",
+              "alt": "LOS 8 ESCALONES",
+              "epigrafe": "LOS 8 ESCALONES",
+              "ancho": 992,
+              "alto": 558
             }
           ]
         },
